@@ -171,12 +171,16 @@ Partial Class frmMDI
         Me.InvoicePrintToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.BankToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
         Me.HDFCRtgsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.BOIRtgsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.BankRecoToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CDToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem21 = New System.Windows.Forms.ToolStripMenuItem()
         Me.GeneralReportToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem28 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem29 = New System.Windows.Forms.ToolStripMenuItem()
         Me.LedgerToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem39 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem41 = New System.Windows.Forms.ToolStripMenuItem()
         Me.TrialToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem36 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem25 = New System.Windows.Forms.ToolStripMenuItem()
@@ -287,7 +291,7 @@ Partial Class frmMDI
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.PictureBox3 = New System.Windows.Forms.PictureBox()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.BOIRtgsToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem42 = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuStripRagaGroup.SuspendLayout()
         Me.StatusStrip1.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -911,7 +915,7 @@ Partial Class frmMDI
         '
         'DisplayPrintToolStripMenuItem
         '
-        Me.DisplayPrintToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem22, Me.ToolStripMenuItem7, Me.PLBalanceSheetToolStripMenuItem, Me.MonthlyPLToolStripMenuItem, Me.ToolStripMenuItem8, Me.IntrestCalculationToolStripMenuItem, Me.DayBookBwDayaToolStripMenuItem, Me.ToolStripSeparator4, Me.SaleToolStripMenuItem3, Me.PurchaseToolStripMenuItem3, Me.ExpensesToolStripMenuItem2, Me.MarketRateVSPoRateToolStripMenuItem, Me.BMToolStripMenuItem1, Me.BankToolStripMenuItem1})
+        Me.DisplayPrintToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem22, Me.ToolStripMenuItem7, Me.PLBalanceSheetToolStripMenuItem, Me.MonthlyPLToolStripMenuItem, Me.ToolStripMenuItem8, Me.IntrestCalculationToolStripMenuItem, Me.DayBookBwDayaToolStripMenuItem, Me.ToolStripSeparator4, Me.SaleToolStripMenuItem3, Me.PurchaseToolStripMenuItem3, Me.ExpensesToolStripMenuItem2, Me.MarketRateVSPoRateToolStripMenuItem, Me.BMToolStripMenuItem1, Me.BankToolStripMenuItem1, Me.CDToolStripMenuItem})
         Me.DisplayPrintToolStripMenuItem.Name = "DisplayPrintToolStripMenuItem"
         Me.DisplayPrintToolStripMenuItem.Size = New System.Drawing.Size(150, 20)
         Me.DisplayPrintToolStripMenuItem.Text = "&Departmental && Report's"
@@ -1209,7 +1213,7 @@ Partial Class frmMDI
         '
         'BankToolStripMenuItem1
         '
-        Me.BankToolStripMenuItem1.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.HDFCRtgsToolStripMenuItem, Me.BOIRtgsToolStripMenuItem})
+        Me.BankToolStripMenuItem1.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.HDFCRtgsToolStripMenuItem, Me.BOIRtgsToolStripMenuItem, Me.BankRecoToolStripMenuItem})
         Me.BankToolStripMenuItem1.Name = "BankToolStripMenuItem1"
         Me.BankToolStripMenuItem1.Size = New System.Drawing.Size(269, 22)
         Me.BankToolStripMenuItem1.Text = "Bank"
@@ -1217,8 +1221,26 @@ Partial Class frmMDI
         'HDFCRtgsToolStripMenuItem
         '
         Me.HDFCRtgsToolStripMenuItem.Name = "HDFCRtgsToolStripMenuItem"
-        Me.HDFCRtgsToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
+        Me.HDFCRtgsToolStripMenuItem.Size = New System.Drawing.Size(131, 22)
         Me.HDFCRtgsToolStripMenuItem.Text = "HDFC Rtgs"
+        '
+        'BOIRtgsToolStripMenuItem
+        '
+        Me.BOIRtgsToolStripMenuItem.Name = "BOIRtgsToolStripMenuItem"
+        Me.BOIRtgsToolStripMenuItem.Size = New System.Drawing.Size(131, 22)
+        Me.BOIRtgsToolStripMenuItem.Text = "BOI Rtgs"
+        '
+        'BankRecoToolStripMenuItem
+        '
+        Me.BankRecoToolStripMenuItem.Name = "BankRecoToolStripMenuItem"
+        Me.BankRecoToolStripMenuItem.Size = New System.Drawing.Size(131, 22)
+        Me.BankRecoToolStripMenuItem.Text = "Bank Reco"
+        '
+        'CDToolStripMenuItem
+        '
+        Me.CDToolStripMenuItem.Name = "CDToolStripMenuItem"
+        Me.CDToolStripMenuItem.Size = New System.Drawing.Size(269, 22)
+        Me.CDToolStripMenuItem.Text = "3CD"
         '
         'ToolStripMenuItem21
         '
@@ -1228,7 +1250,7 @@ Partial Class frmMDI
         '
         'GeneralReportToolStripMenuItem
         '
-        Me.GeneralReportToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem28, Me.ToolStripMenuItem29, Me.LedgerToolStripMenuItem, Me.ToolStripMenuItem39, Me.TrialToolStripMenuItem, Me.ToolStripMenuItem36, Me.ToolStripMenuItem25, Me.ToolStripMenuItem31, Me.ToolStripMenuItem24, Me.ToolStripSeparator5, Me.VoucherSToolStripMenuItem, Me.ToolStripMenuItem34, Me.BankReconcilationToolStripMenuItem1, Me.BankStatementToolStripMenuItem1, Me.ChichkenBatchWiseSummToolStripMenuItem, Me.DimSrAsNewFrmSearchToolStripMenuItem, Me.CommonCustomerAccountHeadToolStripMenuItem, Me.ChangeOwnPasswordToolStripMenuItem, Me.SaleRegisterAccordingToProductToolStripMenuItem, Me.SearchFromDataToolStripMenuItem, Me.CustomerListWithWithoutMobileNoToolStripMenuItem, Me.DueDateReportToolStripMenuItem, Me.PurchaseSaleSummaryToolStripMenuItem, Me.SupplementryLedgerToolStripMenuItem, Me.CodeListToolStripMenuItem, Me.TdsReportToolStripMenuItem, Me.CashRecivedToolStripMenuItem, Me.DailyPaymentReportToolStripMenuItem, Me.ToolStripMenuItem11})
+        Me.GeneralReportToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem28, Me.ToolStripMenuItem29, Me.LedgerToolStripMenuItem, Me.ToolStripMenuItem39, Me.ToolStripMenuItem42, Me.ToolStripMenuItem41, Me.TrialToolStripMenuItem, Me.ToolStripMenuItem36, Me.ToolStripMenuItem25, Me.ToolStripMenuItem31, Me.ToolStripMenuItem24, Me.ToolStripSeparator5, Me.VoucherSToolStripMenuItem, Me.ToolStripMenuItem34, Me.BankReconcilationToolStripMenuItem1, Me.BankStatementToolStripMenuItem1, Me.ChichkenBatchWiseSummToolStripMenuItem, Me.DimSrAsNewFrmSearchToolStripMenuItem, Me.CommonCustomerAccountHeadToolStripMenuItem, Me.ChangeOwnPasswordToolStripMenuItem, Me.SaleRegisterAccordingToProductToolStripMenuItem, Me.SearchFromDataToolStripMenuItem, Me.CustomerListWithWithoutMobileNoToolStripMenuItem, Me.DueDateReportToolStripMenuItem, Me.PurchaseSaleSummaryToolStripMenuItem, Me.SupplementryLedgerToolStripMenuItem, Me.CodeListToolStripMenuItem, Me.TdsReportToolStripMenuItem, Me.CashRecivedToolStripMenuItem, Me.DailyPaymentReportToolStripMenuItem, Me.ToolStripMenuItem11})
         Me.GeneralReportToolStripMenuItem.Name = "GeneralReportToolStripMenuItem"
         Me.GeneralReportToolStripMenuItem.Size = New System.Drawing.Size(97, 20)
         Me.GeneralReportToolStripMenuItem.Text = "General &Report"
@@ -1256,6 +1278,12 @@ Partial Class frmMDI
         Me.ToolStripMenuItem39.Name = "ToolStripMenuItem39"
         Me.ToolStripMenuItem39.Size = New System.Drawing.Size(342, 22)
         Me.ToolStripMenuItem39.Text = "Ledger With Tax Filter"
+        '
+        'ToolStripMenuItem41
+        '
+        Me.ToolStripMenuItem41.Name = "ToolStripMenuItem41"
+        Me.ToolStripMenuItem41.Size = New System.Drawing.Size(342, 22)
+        Me.ToolStripMenuItem41.Text = "Trial As on(Drill Down)"
         '
         'TrialToolStripMenuItem
         '
@@ -1982,11 +2010,11 @@ Partial Class frmMDI
         Me.Label2.TabIndex = 93
         Me.Label2.Text = "--"
         '
-        'BOIRtgsToolStripMenuItem
+        'ToolStripMenuItem42
         '
-        Me.BOIRtgsToolStripMenuItem.Name = "BOIRtgsToolStripMenuItem"
-        Me.BOIRtgsToolStripMenuItem.Size = New System.Drawing.Size(152, 22)
-        Me.BOIRtgsToolStripMenuItem.Text = "BOI Rtgs"
+        Me.ToolStripMenuItem42.Name = "ToolStripMenuItem42"
+        Me.ToolStripMenuItem42.Size = New System.Drawing.Size(342, 22)
+        Me.ToolStripMenuItem42.Text = "Ledger New"
         '
         'frmMDI
         '
@@ -2291,4 +2319,8 @@ Partial Class frmMDI
     Friend WithEvents MonthlyDrTrailToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents DailyBalanceToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents BOIRtgsToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents BankRecoToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents ToolStripMenuItem41 As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents CDToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents ToolStripMenuItem42 As System.Windows.Forms.ToolStripMenuItem
 End Class

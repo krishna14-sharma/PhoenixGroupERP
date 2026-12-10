@@ -260,6 +260,40 @@ Represents a strongly typed in-memory cache of data.
 	<summary>
 Represents the connection and commands used to retrieve and save data.
 </summary>
+</member><member name="T:Phoenix_GroupERP.StatementLine">
+	<summary>One transaction line of a bank statement.</summary>
+</member><member name="T:Phoenix_GroupERP.StatementMap">
+	<summary>Which raw column holds what (-1 = not present).</summary>
+</member><member name="M:Phoenix_GroupERP.BankStatementReader.ToText(System.Data.DataTable)">
+	<summary>Grid of strings; real date cells become yyyy-MM-dd so they are never mis-read.</summary>
+</member><member name="M:Phoenix_GroupERP.BankStatementReader.Detect(System.Data.DataTable)">
+	<summary>Finds the caption row and the meaning of each column.</summary>
+</member><member name="M:Phoenix_GroupERP.BankStatementReader.IsDrCrHeader(System.String)">
+	<summary>"Debit / Credit", "Dr/Cr", "Cr / Dr", "D/C", "Type", "Txn Type" - the column that says D or C.</summary>
+</member><member name="M:Phoenix_GroupERP.BankStatementReader.MonthFirst(System.Data.DataTable,Phoenix_GroupERP.StatementMap)">
+	<summary>
+ True when numeric dates in the column are month-first (4/1/2024 = 1 April), e.g. an Excel file read on a
+ PC with US date settings. Decided by any value above 12; Indian day-first is the default.
+ </summary>
+</member><member name="M:Phoenix_GroupERP.BankStatementReader.Amount(System.String)">
+	<summary>"1,25,000.00", "125000.00 Cr", "(500.00)", "-", "Rs. 1,000" ...</summary>
+</member><member name="M:Phoenix_GroupERP.BankStatementReader.BalanceValue(System.String)">
+	<summary>Balance in our terms: money in the bank is positive, overdraft ("Dr", or minus) negative.</summary>
+</member><member name="M:Phoenix_GroupERP.BankStatementReader.Match(System.Collections.Generic.List{Phoenix_GroupERP.StatementLine},System.Data.DataTable)">
+	<summary>
+ Matches statement lines to bank-book rows (columns Vou_date, Cheque_no, Deposit, Withdrawal, Bank_date).
+ Same direction and same amount always; then, in order: the cheque number (in the cheque column or the
+ description), else the nearest voucher date from 45 days before to 10 days after the bank date.
+ Rows without a bank date are preferred. Returns the lines with Status / BookRow filled.
+ </summary>
+</member><member name="M:Phoenix_GroupERP.BankStatementReader.BalanceOn(System.Collections.Generic.List{Phoenix_GroupERP.StatementLine},System.DateTime)">
+	<summary>Statement balance at the end of the given day (Nothing if the statement has no balance column).</summary>
+</member><member name="T:Phoenix_GroupERP.BankStatementReader">
+	<summary>
+ Reads a bank statement downloaded from net banking: Excel (.xls / .xlsx), the HTML "xls" many banks
+ produce, or CSV / tab-separated text. Every cell comes back as text in a plain grid; the header row and
+ the columns are then found by their captions (Txn Date, Cheque No, Withdrawal, Deposit, Balance ...).
+ </summary>
 </member><member name="M:Phoenix_GroupERP.CommandPalette.ShowFor(System.Windows.Forms.Form,System.Collections.Generic.List{Phoenix_GroupERP.MenuCommand},System.String)">
 	<summary>Shows the palette over <paramref name="owner"/>; runs the chosen command after it closes.</summary>
 </member><member name="T:Phoenix_GroupERP.CommandPalette">
@@ -325,6 +359,55 @@ Represents the connection and commands used to retrieve and save data.
 </summary>
 </member><member name="M:Phoenix_GroupERP.frmFeedTransfer.PostBill(System.String)">
 	<summary>Posts one IU bill (all its lines) as one voucher in its own transaction; returns the voucher number.</summary>
+</member><member name="P:Phoenix_GroupERP.frmBankReco.StartUpload">
+	<summary>Opened from "Upload bank statement" directly: prompt for bank / date, then the upload.</summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.PreviousSession">
+	<summary>"2627" -&gt; "2526" (previous financial year).</summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.StartUploadFlow">
+	<summary>Opened from "Upload bank statement" on the menu: ask the bank and date, then go straight to the file.</summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.LinesSql(System.String,System.Boolean)">
+	<summary>
+ Bank lines with their clearing date. Current year: entries up to the "as on" date that are in the period
+ or still open at its start, plus later entries already cleared by the bank. Previous year: open items only.
+ </summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.ApplyFilter">
+	<summary>Filter is on the status at load time, so a row you just cleared stays on screen until you reload.</summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.dg_CellParsing(System.Object,System.Windows.Forms.DataGridViewCellParsingEventArgs)">
+	<summary>Typed dates: 25/11/2026, 25.11.26, 251126, 25-11 (current year)...; blank removes the date.</summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.dg_CellFormatting(System.Object,System.Windows.Forms.DataGridViewCellFormattingEventArgs)">
+	<summary>Cleared rows green, changed rows yellow, bank date before the voucher date in orange.</summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.btnMarkOld_Click(System.Object,System.EventArgs)">
+	<summary>First-time setup: mark everything up to a date as cleared on its own voucher date.</summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.SaveStatementLines(System.Collections.Generic.List{Phoenix_GroupERP.StatementLine},System.String,System.Int32@,System.Int32@)">
+	<summary>
+ Keeps the uploaded statement in BankStmtLine. A line already saved (same bank, date, description, ref,
+ amounts and balance) is not saved again, so the same or an overlapping statement can be uploaded any time.
+ </summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.LoadStatementData(System.Boolean)">
+	<summary>
+ Reads the saved statement for the loaded bank and period and matches it to the bank book: gives the bank
+ line for each entry (printed under orange entries), the bank lines not in the books, and the statement
+ balance on the "as on" date.
+ </summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.DrCr(System.Decimal)">
+	<summary>Bank account balance: Dr = money in the bank, Cr = overdraft.</summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.BuildPrintRows">
+	<summary>Rows: {kind, c1..c5}. kind: H heading, S summary line, T total line, D detail, G group caption.</summary>
+</member><member name="M:Phoenix_GroupERP.frmBankReco.FindStatementLine(System.Data.DataRow,System.DateTime,System.Decimal)">
+	<summary>Statement line for a book row: the one it was matched to, else same date / amount / direction.</summary>
+</member><member name="T:Phoenix_GroupERP.frmBankReco">
+	<summary>
+ Bank Reconciliation Statement (BRS) by clearing date.
+ Pick a bank account and the "as on" date; every bank-book entry is listed and you enter the date it
+ cleared in the bank statement (Space = put the bank date, Delete = remove it). The statement shows:
+   Balance as per books
+   + cheques issued but not yet presented
+   - cheques / deposits not yet cleared
+   +/- entries in the bank not yet in the books
+   = Balance as per bank
+ Clearing dates are stored in the BankReco table (created automatically the first time). The key is the
+ voucher (type, no., cheque no., amount) - not the row id - so a date stays even if the voucher is re-saved.
+ </summary>
 </member><member name="T:Phoenix_GroupERP.BrandPanel">
 	<summary>
  Brand side panel used by the login screen (and any splash / about box):
@@ -461,6 +544,12 @@ Represents a strongly typed in-memory cache of data.
 	<summary>
 Represents the connection and commands used to retrieve and save data.
 </summary>
+</member><member name="M:Phoenix_GroupERP.LedgerExcel.XSheet.Fx(System.Int32,System.Int32,System.String,System.Double,System.Int32)">
+	<summary>A formula with its current value (Excel shows the value at once and recalculates on open).</summary>
+</member><member name="M:Phoenix_GroupERP.LedgerExcel.Save(System.String,System.Collections.Generic.IList{Phoenix_GroupERP.LedgerData},System.String,System.Boolean)">
+	<summary>Saves one or more ledgers as an .xlsx workbook (a Summary sheet is added when there are several).</summary>
+</member><member name="T:Phoenix_GroupERP.MiniZip">
+	<summary>Writes a zip file (deflate) - enough for an .xlsx package. Uses only System.dll.</summary>
 </member><member name="T:Phoenix_GroupERP.exprep.exp_dayilyDataTable">
 	<summary>
 Represents the strongly named DataTable class.
@@ -521,6 +610,42 @@ Represents a strongly typed in-memory cache of data.
 	<summary>
 Represents the connection and commands used to retrieve and save data.
 </summary>
+</member><member name="T:Phoenix_GroupERP.BankNarration.Bill">
+	<summary>One ticked bill.</summary>
+</member><member name="M:Phoenix_GroupERP.BankNarration.TickedBills(System.Windows.Forms.DataGridView)">
+	<summary>
+ The ticked bills of the bill list grid: tick in column 0, bill no. in column 1, bill date in column 2.
+ Sorted by bill date, then bill no.
+ </summary>
+</member><member name="M:Phoenix_GroupERP.BankNarration.BillNumbersText(System.Collections.Generic.List{Phoenix_GroupERP.BankNarration.Bill})">
+	<summary>"54,55,56"</summary>
+</member><member name="M:Phoenix_GroupERP.BankNarration.BillDatesText(System.Collections.Generic.List{Phoenix_GroupERP.BankNarration.Bill})">
+	<summary>
+ The bill dates the way they are written by hand: "21.05,22.05.26"; the year is written once per year
+ ("28.12.25,04.01.26"); more than four different dates become a range "01.09 TO 15.09.26".
+ </summary>
+</member><member name="M:Phoenix_GroupERP.BankNarration.Build(System.String,System.Nullable{System.DateTime},System.String,System.String,System.Collections.Generic.List{Phoenix_GroupERP.BankNarration.Bill})">
+	<summary>
+ BEING CHQ.NO.011164 DT.07.12.26 ISSUED TO ANIL TRADING COMPANY-PUNE AGST FEED MAIZE PUR BILL NO. 54,55,56 DT. 21.05,22.05.26
+ (without a cheque no.: BEING PAYMENT DT.07.12.26 MADE TO ...)
+ </summary>
+</member><member name="M:Phoenix_GroupERP.BankNarration.LastProduct(System.String)">
+	<summary>
+ The goods word used for this party before: taken from its last payment narration
+ ("... AGST FEED MAIZE PUR BILL NO ..." gives "FEED MAIZE"). Empty when there is none.
+ </summary>
+</member><member name="M:Phoenix_GroupERP.BankNarration.FillNarrationFromBills(System.Windows.Forms.DataGridView,System.Windows.Forms.TextBox,System.Windows.Forms.DateTimePicker,System.Windows.Forms.ComboBox,System.Windows.Forms.ComboBox,System.Windows.Forms.TextBox)">
+	<summary>
+ Writes the narration from the ticked bills. Call it from the Ok button of the bill list:
+   BankNarration.FillNarrationFromBills(dgBillNo, txtChqNo, dtchequedate, cmbAcHead, cmbcode, txtNarration)
+ After that, changing the cheque no. or cheque date updates the narration, as long as it was not edited by hand.
+ </summary>
+</member><member name="T:Phoenix_GroupERP.BankNarration">
+	<summary>
+ Builds the bank payment narration from the bills ticked in the bill list, e.g.
+   BEING CHQ.NO.011164 DT.07.12.26 ISSUED TO ANIL TRADING COMPANY-PUNE AGST FEED MAIZE PUR BILL NO. 54,55,56 DT. 21.05,22.05.26
+ Used by frmPaymentandChqprint (Ok button of the bill list, cheque no. / cheque date changes).
+ </summary>
 </member><member name="M:Phoenix_GroupERP.FormTimings.RecordQuery(System.Int64)">
 	<summary>Called by GMod.DataSetRet / SqlExecuteNonQuery / Db after each database call.</summary>
 </member><member name="M:Phoenix_GroupERP.FormTimings.Write(System.Windows.Forms.Form,System.Int64,System.Int64,System.Int32,System.Int64)">
@@ -592,6 +717,18 @@ Used to sort self-referenced table's rows
 	<summary>
 TableAdapterManager is used to coordinate TableAdapters in the dataset to enable Hierarchical Update scenarios
 </summary>
+</member><member name="M:Phoenix_GroupERP.frmTaxAudit3CD.Run(System.String,System.Windows.Forms.DataGridView,System.Func{System.Data.DataTable})">
+	<summary>Each clause on its own, so one failing (e.g. no TDS table) does not stop the others.</summary>
+</member><member name="T:Phoenix_GroupERP.frmTaxAudit3CD">
+	<summary>
+ Working papers for the tax audit report (Form 3CD) from the books:
+   Clause 21(d) / 40A(3) - expenses paid in cash above the limit in a day to one payee
+   Clause 31 - loans / deposits (269SS accepted, 269T repaid): opening, accepted, repaid, maximum outstanding, cash entries
+   Clause 44 - break-up of expenditure: GST-registered vs unregistered suppliers
+   Clause 40 - turnover, gross profit, net profit and stock ratios with the previous year
+   Clause 34 - TDS by nature: amount, TDS deducted, TDS deposited
+ Entries counted as in the P&amp;L: Pay_mode &lt;&gt; '-' and not BANKREC. Double-click an account line to open its ledger.
+ </summary>
 </member><member name="M:Phoenix_GroupERP.MdiShell.Attach(System.Windows.Forms.Form,System.Windows.Forms.MenuStrip,System.Windows.Forms.StatusStrip,System.Windows.Forms.Control[])">
 	<summary>
  Call once at the end of the main window's Load (after role rights were applied).
@@ -655,6 +792,8 @@ Represents the connection and commands used to retrieve and save data.
 </summary>
 </member><member name="M:Phoenix_GroupERP.frmlogin.ReLoginToSession(System.String,System.String)">
 	<summary>Signs the same user in again to another company and/or session (used by Change company / session).</summary>
+</member><member name="M:Phoenix_GroupERP.BillDetailForm.#ctor(System.String,System.Data.DataTable,System.Int32)">
+	<param name="bucket">0 = all, 1 = 0-30 days, 2 = 31-60 days, 3 = above 60 days</param>
 </member><member name="T:Phoenix_GroupERP.BankBook.repGeneralLedgerDataTable">
 	<summary>
 Represents the strongly named DataTable class.
@@ -1016,6 +1155,26 @@ Represents the connection and commands used to retrieve and save data.
 </summary>
 </member><member name="M:Phoenix_GroupERP.My.MyApplication.WriteErrorLog(System.Exception)">
 	<summary>Appends the error to %LOCALAPPDATA%\PhoenixGroupERP\logs\errors-yyyyMM.log; returns the path (or Nothing).</summary>
+</member><member name="P:Phoenix_GroupERP.frmBankStmtImport.Matches">
+	<summary>Book rows to update with the bank date (statement transaction date).</summary>
+</member><member name="P:Phoenix_GroupERP.frmBankStmtImport.ClosingBalance">
+	<summary>Statement balance at the end of the "as on" day, if the statement has a balance column.</summary>
+</member><member name="M:Phoenix_GroupERP.frmBankStmtImport.#ctor">
+	<summary>
+ Opened by itself (e.g. from a menu): the upload needs the bank book of one bank and date, so the
+ Bank Reconciliation screen is opened instead - its "Upload bank statement" button brings this window up.
+ </summary>
+</member><member name="M:Phoenix_GroupERP.frmBankStmtImport.RefreshComboItems">
+	<summary>Combo items: "(none)", then "A: Txn Date", "B: Description"... from the caption row.</summary>
+</member><member name="M:Phoenix_GroupERP.frmBankStmtImport.btnCopy_Click(System.Object,System.EventArgs)">
+	<summary>Bank entries not in the books (charges, interest, direct credits) - to paste into Excel / mail.</summary>
+</member><member name="T:Phoenix_GroupERP.frmBankStmtImport">
+	<summary>
+ Upload a bank statement (Excel / CSV) for Bank Reconciliation. The columns are recognised from their
+ captions and can be corrected here; every statement line is matched to a bank-book entry and shown with
+ its result before anything is applied. "Apply" puts the statement dates as bank dates (not saved until
+ Save is pressed on the reconciliation screen).
+ </summary>
 </member><member name="T:Phoenix_GroupERP.DataSetint.tmpprodintDataTable">
 	<summary>
 Represents the strongly named DataTable class.
@@ -1036,6 +1195,32 @@ Represents a strongly typed in-memory cache of data.
 	<summary>
 Represents the connection and commands used to retrieve and save data.
 </summary>
+</member><member name="M:Phoenix_GroupERP.frmCustomerTrailWithSupplyDate.ReportSql">
+	<summary>The whole report in one query: account_code, account_head_name, dr, cr, SuppDate, ProductName.</summary>
+</member><member name="P:Phoenix_GroupERP.frmLedgerNew.GroupBox1">
+	<summary>Same name as the old form's type box, so "t.GroupBox1.Visible = False" keeps working.</summary>
+</member><member name="M:Phoenix_GroupERP.frmLedgerNew.OpenAccount(System.String,System.String,System.DateTime,System.DateTime)">
+	<summary>Opens straight at an account (for other screens).</summary>
+</member><member name="M:Phoenix_GroupERP.frmLedgerNew.ChosenAccount">
+	<summary>The account chosen in the combos (code typed or picked), as {code, name}; Nothing if not found.</summary>
+</member><member name="M:Phoenix_GroupERP.frmLedgerNew.CurrentLedger">
+	<summary>The ledger on screen, re-read when the account, dates or opening option changed since.</summary>
+</member><member name="M:Phoenix_GroupERP.frmLedgerNew.SaveExcel(System.Collections.Generic.List{Phoenix_GroupERP.LedgerData},System.String,System.String)">
+	<summary>Asks where to save, writes the workbook and offers to open it in Excel.</summary>
+</member><member name="M:Phoenix_GroupERP.frmLedgerNew.ReadSelected(System.Int32@)">
+	<summary>Reads the ticked ledgers; those with nothing in them are left out (as the old Print ALL did).</summary>
+</member><member name="T:Phoenix_GroupERP.frmLedgerNew">
+	<summary>
+ General Ledger without Crystal Reports. Same options as the old General Ledger (frmRepGeneralLedger):
+ Party / Internal Party / Customer / General, area and area-wise, group / sub group / "on group", account by name or
+ code, date from / to, with opening, Show, Print, DOS Print, Reset, and "Select" for many ledgers with
+ Print ALL, Export (PDF per ledger into the Ledger folder) and DOS Print ALL (with the starting page number).
+ The same entries as before: vou_type &lt;&gt; 'BANKREC', Pay_mode &lt;&gt; '-', Uname not starting with '$', no nil lines.
+ Extras: running balance on screen, search, double-click a line to see the voucher (and open another account from it),
+ Back, export of the ledger to PDF or Excel (CSV), printing with brought / carried forward and "Page x of n".
+ </summary>
+</member><member name="T:Phoenix_GroupERP.LedgerVoucherDialog">
+	<summary>The voucher behind a ledger line; Enter / double-click on another account opens its ledger.</summary>
 </member><member name="T:Phoenix_GroupERP.Dpi">
 	<summary>Pixel scaling for controls created in code (designer controls are auto-scaled by WinForms).</summary>
 </member><member name="T:Phoenix_GroupERP.ModuleColors">
@@ -1044,6 +1229,30 @@ Represents the connection and commands used to retrieve and save data.
 	<summary>When True the financial-year chip in the header opens Change Session.</summary>
 </member><member name="M:Phoenix_GroupERP.DashboardView.RefreshFrequentIfNeeded">
 	<summary>Called by the shell when the main window is activated again.</summary>
+</member><member name="M:Phoenix_GroupERP.frmTrialDrill.StartWithGroups(System.String,System.Collections.Generic.IEnumerable{System.String},System.DateTime,System.DateTime)">
+	<summary>Opens straight at the accounts of the given groups for a period (used by P&amp;L / Balance Sheet).</summary>
+</member><member name="M:Phoenix_GroupERP.frmTrialDrill.StartWithLedger(System.String,System.String,System.DateTime,System.DateTime)">
+	<summary>Opens straight at one account's ledger for a period (used by P&amp;L / Balance Sheet).</summary>
+</member><member name="M:Phoenix_GroupERP.frmTrialDrill.LoadAccounts">
+	<summary>One row per account: opening, debits / credits up to the date, closing (same rules as Trial As on).</summary>
+</member><member name="M:Phoenix_GroupERP.frmTrialDrill.AccountTable(System.Data.DataTable,System.Boolean,System.String)">
+	<summary>Accounts with group headings and group totals (all groups) and a grand total.</summary>
+</member><member name="M:Phoenix_GroupERP.frmTrialDrill.GroupTable(System.Data.DataTable)">
+	<summary>One row per group (group summary view).</summary>
+</member><member name="M:Phoenix_GroupERP.frmTrialDrill.Trial2Table">
+	<summary>The "trial2" table the CrTrial2 / CrTrial2Simple reports expect.</summary>
+</member><member name="M:Phoenix_GroupERP.frmTrialDrill.btnDos_Click(System.Object,System.EventArgs)">
+	<summary>Text print for dot-matrix printers - same layout as Trial As on (trial.txt + printfile.bat).</summary>
+</member><member name="M:Phoenix_GroupERP.frmTrialDrill.btnExport_Click(System.Object,System.EventArgs)">
+	<summary>The level on screen to a CSV file that opens in Excel.</summary>
+</member><member name="T:Phoenix_GroupERP.frmTrialDrill">
+	<summary>
+ Trial Balance with drill-down:  Trial (or Group summary)  &gt;  Ledger  &gt;  Voucher.
+ Same options as "Trial As on" (frmTrial2): date, group type / group / all groups, area, with / without
+ opening, Dr / Cr / Both, order by name / code, Advance / General format, Print (same Crystal reports)
+ and DOS print. Enter or double-click opens the next level; Back, Esc or Backspace returns.
+ The ledger uses the same entries as the trial (Pay_mode &lt;&gt; '-'), so its closing always equals the trial figure.
+ </summary>
 </member><member name="T:Phoenix_GroupERP.ModernToolStripRenderer">
 	<summary>
  Flat, professional renderer for MenuStrip / ToolStrip / StatusStrip / ContextMenuStrip.
@@ -1147,6 +1356,46 @@ Represents the connection and commands used to retrieve and save data.
    Dim t = Db.GetTable("select * from Usertab4 where uname=@u", Db.P("@u", txtuname.Text))
    Dim n = CInt(Db.Scalar("select count(*) from Vtype where session=@s", Db.P("@s", GMod.Session)))
  </summary>
+</member><member name="P:Phoenix_GroupERP.LedgerData.TotalDr">
+	<summary>Debit total including a debit opening balance (the TOTAL line of the report).</summary>
+</member><member name="P:Phoenix_GroupERP.LedgerData.HasActivity">
+	<summary>False when there is nothing to print (no entries and a nil opening).</summary>
+</member><member name="M:Phoenix_GroupERP.LedgerSource.LoadPrefixes">
+	<summary>Voucher-type prefixes (vtype.vprefix) used in the DOS print document number.</summary>
+</member><member name="M:Phoenix_GroupERP.LedgerSource.SessionText">
+	<summary>The working session as a financial year, e.g. "2026-27".</summary>
+</member><member name="T:Phoenix_GroupERP.LedgerSource">
+	<summary>Reads ledgers from VENTRY with the rules of the old General Ledger report.</summary>
+</member><member name="T:Phoenix_GroupERP.LedgerPaper">
+	<summary>Paper for the ledger print (always landscape).</summary>
+</member><member name="M:Phoenix_GroupERP.LedgerPaperInfo.Size(Phoenix_GroupERP.LedgerPaper)">
+	<summary>Landscape width and height in mm.</summary>
+</member><member name="M:Phoenix_GroupERP.LedgerPaperInfo.Find(System.Drawing.Printing.PrinterSettings,Phoenix_GroupERP.LedgerPaper)">
+	<summary>The printer's own paper entry for this size, or a custom size.</summary>
+</member><member name="M:Phoenix_GroupERP.Afm.Width(System.String,System.Single,System.Boolean)">
+	<summary>Width of the text in mm at the given point size.</summary>
+</member><member name="M:Phoenix_GroupERP.Afm.Fit(System.String,System.Single,System.Boolean,System.Single)">
+	<summary>Cuts the text so that it fits the width (adds "..").</summary>
+</member><member name="M:Phoenix_GroupERP.Afm.Wrap(System.String,System.Single,System.Boolean,System.Single,System.Int32)">
+	<summary>Word-wraps the text into at most maxLines lines of the width.</summary>
+</member><member name="T:Phoenix_GroupERP.Afm">
+	<summary>Helvetica / Arial character widths (the two fonts have the same metrics), per 1000 em.</summary>
+</member><member name="P:Phoenix_GroupERP.LedgerLayout.ShowBalance">
+	<summary>With the running Balance column (default) or without it (its width goes to Narration).</summary>
+</member><member name="M:Phoenix_GroupERP.LedgerLayout.Cell(System.Int32,System.Single,System.String,System.Boolean)">
+	<summary>A cell; amounts that do not fit are printed smaller instead of being cut.</summary>
+</member><member name="M:Phoenix_GroupERP.LedgerPageRenderer.Render(System.Drawing.Graphics,Phoenix_GroupERP.LedgerPage,System.Single,System.Single,System.Single,System.Drawing.GraphicsUnit)">
+	<summary>Draws a page. k = device units per mm, (ox, oy) = where the paper's top-left corner is.</summary>
+</member><member name="M:Phoenix_GroupERP.LedgerPageRenderer.MakeDocument(System.Collections.Generic.List{Phoenix_GroupERP.LedgerPage},System.String)">
+	<summary>A print document for the pages (landscape, on the paper the pages were laid out for).</summary>
+</member><member name="M:Phoenix_GroupERP.LedgerPageRenderer.PrintDirect(System.Windows.Forms.IWin32Window,System.Collections.Generic.List{Phoenix_GroupERP.LedgerPage},System.String)">
+	<summary>Print dialog, then straight to the printer. Returns False when cancelled.</summary>
+</member><member name="M:Phoenix_GroupERP.DosLedgerWriter.Split3(System.String)">
+	<summary>The old spliterbook: narration in pieces of about 50 characters (3 lines).</summary>
+</member><member name="M:Phoenix_GroupERP.DosLedgerWriter.Write(Phoenix_GroupERP.LedgerData)">
+	<summary>Writes one ledger. Returns False (nothing written) when it has no entries and no opening.</summary>
+</member><member name="M:Phoenix_GroupERP.DosLedgerWriter.SendToPrinter(System.String,System.Windows.Forms.IWin32Window)">
+	<summary>Sends the file to the dot-matrix printer through printfile.bat (as before).</summary>
 </member><member name="T:Phoenix_GroupERP.DataSet12.pageingDataTable">
 	<summary>
 Represents the strongly named DataTable class.

@@ -413,12 +413,44 @@
     </Compile>
     <Compile Include="CustomRenderer.vb" />
     <Compile Include="Data\Db.vb" />
+    <Compile Include="NewAmedment\BankNarration.vb" />
+    <Compile Include="NewAmedment\BankStatementReader.vb" />
+    <Compile Include="NewAmedment\frmBankReco.designer.vb">
+      <DependentUpon>frmBankReco.vb</DependentUpon>
+    </Compile>
+    <Compile Include="NewAmedment\frmBankReco.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NewAmedment\frmBankStmtImport.designer.vb">
+      <DependentUpon>frmBankStmtImport.vb</DependentUpon>
+    </Compile>
+    <Compile Include="NewAmedment\frmBankStmtImport.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="NewAmedment\Reports\frmBOIRtgs.designer.vb">
       <DependentUpon>frmBOIRtgs.vb</DependentUpon>
     </Compile>
     <Compile Include="NewAmedment\Reports\frmBOIRtgs.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="NewAmedment\Reports\frmLedgerNew.designer.vb">
+      <DependentUpon>frmLedgerNew.vb</DependentUpon>
+    </Compile>
+    <Compile Include="NewAmedment\Reports\frmLedgerNew.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NewAmedment\Reports\frmTaxAudit3CD.Designer.vb" />
+    <Compile Include="NewAmedment\Reports\frmTaxAudit3CD.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NewAmedment\Reports\frmTrialDrill.designer.vb">
+      <DependentUpon>frmTrialDrill.vb</DependentUpon>
+    </Compile>
+    <Compile Include="NewAmedment\Reports\frmTrialDrill.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NewAmedment\Reports\LedgerExcel.vb" />
+    <Compile Include="NewAmedment\Reports\LedgerPrint.vb" />
     <Compile Include="UI\AppTheme.vb" />
     <Compile Include="UI\ModernToolStripRenderer.vb" />
     <Compile Include="UI\ThemeManager.vb" />

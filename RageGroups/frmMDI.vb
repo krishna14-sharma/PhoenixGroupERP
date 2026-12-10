@@ -1690,4 +1690,30 @@ Public Class frmMDI
         Dim t As New frmBOIRtgs
         t.ShowDialog()
     End Sub
+
+    Private Sub ImportBankStatemetToolStripMenuItem_Click(sender As Object, e As EventArgs)
+        Dim t1 As New frmBankStmtImport
+        t1.ShowDialog()
+    End Sub
+
+    Private Sub BankRecoToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles BankRecoToolStripMenuItem.Click
+        Dim t As New frmBankReco
+        t.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem41_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem41.Click
+        Dim t1 As New frmTrialDrill
+        t1.ShowDialog()
+    End Sub
+
+    Private Sub CDToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CDToolStripMenuItem.Click
+        Dim t1 As New frmTaxAudit3CD
+        t1.ShowDialog()
+    End Sub
+
+    Private Sub ToolStripMenuItem42_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem42.Click
+        Dim t1 As New frmLedgerNew
+        t1.ShowDialog()
+
+    End Sub
 End Class

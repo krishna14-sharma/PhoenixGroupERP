@@ -358,7 +358,7 @@ Public Class AgeingForm
         lbl31To60.Text = SumOf("Amt31To60").ToString("N2")
         lblAbove60.Text = SumOf("AmtAbove60").ToString("N2")
         lblTotal.Text = SumOf("TotalDue").ToString("N2")
-        lblStatus.Text = String.Format("{0:N0} parties shown. Double-click a party to see its unpaid bills.", view.Count)
+        lblStatus.Text = String.Format("{0:N0} parties shown. Double-click an amount in 0-30 / 31-60 / Above 60 to see only those bills, or the party name for all its unpaid bills.", view.Count)
     End Sub
 
     ' ---------- Grid ----------
@@ -381,7 +381,16 @@ Public Class AgeingForm
 
         Dim partyBills As DataTable = Nothing
         If Not billsByParty.TryGetValue(Convert.ToString(row("PartyCode")), partyBills) Then Return
-        Using details As New BillDetailForm(Convert.ToString(row("PartyName")), partyBills)
+
+        ' a bucket cell opens the bills of that bucket (Oldest 60+ opens Above 60); any other cell opens all bills
+        Dim prop As String = If(e.ColumnIndex >= 0, grid.Columns(e.ColumnIndex).DataPropertyName, "")
+        Dim bucket As Integer = 0
+        Select Case prop
+            Case "Amt0To30" : bucket = 1
+            Case "Amt31To60" : bucket = 2
+            Case "AmtAbove60", "OldestDays" : bucket = 3
+        End Select
+        Using details As New BillDetailForm(Convert.ToString(row("PartyName")), partyBills, bucket)
             details.ShowDialog(Me)
         End Using
     End Sub
@@ -527,16 +536,30 @@ Public Class AgeingForm
 End Class
 
 ' Shows the bills that make up a party's balance (newest first), as matched by the ageing.
+' Buttons on top switch between all bills and the 0-30 / 31-60 / above-60 day brackets.
 Public Class BillDetailForm
     Inherits ThemedForm
 
     Private ReadOnly grid As New DataGridView()
+    Private ReadOnly footer As New Label()
+    Private ReadOnly bar As New FlowLayoutPanel()
+    Private ReadOnly buttons(3) As RadioButton
+    Private ReadOnly view As DataView
+    Private ReadOnly partyTitle As String
+
+    Private Shared ReadOnly Names As String() = {"All bills", "0-30 days", "31-60 days", "Above 60 days"}
+    Private Shared ReadOnly Filters As String() = {"", "[Age (days)] <= 30", "[Age (days)] > 30 AND [Age (days)] <= 60", "[Age (days)] > 60"}
 
     Public Sub New(partyName As String, bills As DataTable)
-        Text = "Pending bills - " & partyName
+        Me.New(partyName, bills, 0)
+    End Sub
+
+    ''' <param name="bucket">0 = all, 1 = 0-30 days, 2 = 31-60 days, 3 = above 60 days</param>
+    Public Sub New(partyName As String, bills As DataTable, bucket As Integer)
+        partyTitle = partyName
         Font = New Font("Segoe UI", 9.5F)
         StartPosition = FormStartPosition.CenterParent
-        Size = New Size(980, 480)
+        Size = New Size(1000, 500)
 
         grid.Dock = DockStyle.Fill
         grid.ReadOnly = True
@@ -546,9 +569,49 @@ Public Class BillDetailForm
         grid.BackgroundColor = Color.White
         grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill
         grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect
-        Controls.Add(grid)
 
-        grid.DataSource = bills
+        bar.Dock = DockStyle.Top
+        bar.Height = 40
+        bar.Padding = New Padding(6, 5, 6, 0)
+        bar.WrapContents = False
+        For i As Integer = 0 To 3
+            Dim n As Integer = 0
+            Dim amt As Decimal = 0D
+            For Each r As DataRowView In New DataView(bills, Filters(i), "", DataViewRowState.CurrentRows)
+                n += 1
+                If Not Convert.IsDBNull(r("Pending")) Then amt += Convert.ToDecimal(r("Pending"))
+            Next
+            Dim rb As New RadioButton()
+            rb.Appearance = Appearance.Button
+            rb.AutoSize = False
+            rb.Size = New Size(205, 30)
+            rb.TextAlign = ContentAlignment.MiddleCenter
+            rb.UseMnemonic = False
+            rb.Text = String.Format("{0}  ({1})  {2:N2}", Names(i), n, amt)
+            rb.Tag = i
+            rb.Enabled = n > 0 OrElse i = 0
+            AddHandler rb.CheckedChanged, AddressOf Bucket_Changed
+            buttons(i) = rb
+            bar.Controls.Add(rb)
+        Next
+
+        footer.Dock = DockStyle.Bottom
+        footer.Height = 30
+        footer.TextAlign = ContentAlignment.MiddleLeft
+        footer.Padding = New Padding(8, 0, 0, 0)
+        footer.Font = New Font("Segoe UI", 10.0F, FontStyle.Bold)
+        footer.UseMnemonic = False
+
+        Controls.Add(grid)
+        Controls.Add(footer)
+        Controls.Add(bar)
+
+        view = New DataView(bills)
+        grid.DataSource = view
+        If bucket < 0 OrElse bucket > 3 OrElse Not buttons(bucket).Enabled Then bucket = 0
+        buttons(bucket).Checked = True
+        ApplyBucket(bucket)
+
         AddHandler Load, Sub(s, e)
                              grid.Columns("Bill date").DefaultCellStyle.Format = "dd-MMM-yyyy"
                              grid.Columns("Voucher date").DefaultCellStyle.Format = "dd-MMM-yyyy"
@@ -559,5 +622,23 @@ Public Class BillDetailForm
                                  grid.Columns(name).DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
                              Next
                          End Sub
+    End Sub
+
+    Private Sub Bucket_Changed(sender As Object, e As EventArgs)
+        Dim rb As RadioButton = DirectCast(sender, RadioButton)
+        If rb.Checked Then ApplyBucket(CInt(rb.Tag))
+    End Sub
+
+    Private Sub ApplyBucket(bucket As Integer)
+        view.RowFilter = Filters(bucket)
+        Dim total As Decimal = 0D
+        For Each r As DataRowView In view
+            If Not Convert.IsDBNull(r("Pending")) Then total += Convert.ToDecimal(r("Pending"))
+        Next
+        Text = "Pending bills (" & Names(bucket) & ") - " & partyTitle
+        footer.Text = String.Format("{0}:  {1:N0} bill(s),  pending {2:N2}", Names(bucket), view.Count, total)
+        For i As Integer = 0 To 3
+            buttons(i).Font = New Font(Font, If(i = bucket, FontStyle.Bold, FontStyle.Regular))
+        Next
     End Sub
 End Class

@@ -1,4 +1,5 @@
 Imports System.Data.SqlClient
+
 Public Class frmPaymentandChqprint
     Dim i As Integer = -1
     Dim j As Integer
@@ -953,6 +954,7 @@ Public Class frmPaymentandChqprint
         dgBillNo.Enabled = False
         txtDramt.Text = amt
         amt = 0
+        BankNarration.FillNarrationFromBills(dgBillNo, txtChqNo, dtchequedate, cmbAcHead, cmbcode, txtNarration)
     End Sub
     Dim ivar As Integer
     Dim headfont As Font
