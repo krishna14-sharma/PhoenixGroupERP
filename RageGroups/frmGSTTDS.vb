@@ -74,19 +74,13 @@ Public Class frmGSTTDS
         'End Try
     End Sub
     Sub nxtvno()
-        Dim sql As String
-        Try
-            sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type like '%" & voutype.Text & "%'"
-            GMod.DataSetRet(sql, "vno8")
-            lblvouno.Text = ds.Tables("vno8").Rows(0)(0)
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        lblvouno.Text = VoucherNumber.NextForForm(voutype.Text)
     End Sub
     Sub fillheads()
 
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name  in ('PARTY','INTERNAL PARTY')"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name  in ('PARTY','INTERNAL PARTY')"
         GMod.DataSetRet(sql, "aclist4")
         cmbacheadcode.DataSource = GMod.ds.Tables("aclist4")
         cmbacheadcode.DisplayMember = "account_code"
@@ -100,7 +94,7 @@ Public Class frmGSTTDS
         cmbSubGroup.DisplayMember = "sub_group_name"
 
 
-        sql = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name  in ('PARTY')"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name  in ('PARTY')"
         GMod.DataSetRet(sql, "tblBrokerList")
         cmbBrokerCode.DataSource = GMod.ds.Tables("tblBrokerList")
         cmbBrokerCode.DisplayMember = "account_code"
@@ -108,7 +102,7 @@ Public Class frmGSTTDS
         cmbBrokerName.DisplayMember = "account_head_name"
 
 
-        sql = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
         GMod.DataSetRet(sql, "tbliTEMList")
         cmbItemHead.DataSource = GMod.ds.Tables("tbliTEMList")
         cmbItemHead.DisplayMember = "account_head_name"
@@ -324,6 +318,11 @@ Public Class frmGSTTDS
 
                 Else
                     nxtvno()
+                    If lblvouno.Text.Trim() = "" Then
+                        sqltrans.Rollback()
+                        MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+                        Exit Sub
+                    End If
                 End If
                 vat = Val(txtSGStamt.Text)
                 cst = Val(txtigstamt.Text)
@@ -711,7 +710,7 @@ Public Class frmGSTTDS
         'If cmbferhead.Items.Count = 0 Then
         If Val(txtFreight.Text) > 0 Then
             Dim Sqlfer As String
-            Sqlfer = " select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            Sqlfer = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(Sqlfer, "A4")
             cmbferhead.DataSource = GMod.ds.Tables("A4")
             cmbferhead.DisplayMember = "account_head_name"
@@ -758,7 +757,7 @@ Public Class frmGSTTDS
         'If cmbvathead.Items.Count = 0 Then
         If Val(txtSGStamt.Text) > 0 Then
             Dim Sqlvat As String
-            Sqlvat = " select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            Sqlvat = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(Sqlvat, "SGSTHEAD")
             cmbsgsthead.DataSource = GMod.ds.Tables("SGSTHEAD")
             cmbsgsthead.DisplayMember = "account_head_name"
@@ -1381,7 +1380,7 @@ Public Class frmGSTTDS
     Private Sub txtGstAmt_Leave(sender As Object, e As EventArgs) Handles txtGstAmt.Leave
         If Val(txtGstAmt.Text) > 0 Then
             Dim Sqlvat As String
-            Sqlvat = " select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            Sqlvat = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(Sqlvat, "GSTHEAD")
             cmbgsthead.DataSource = GMod.ds.Tables("GSTHEAD")
             cmbgsthead.DisplayMember = "account_head_name"
@@ -1487,7 +1486,7 @@ Public Class frmGSTTDS
     End Sub
 
     Private Sub cmbacheadcodetds_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cmbacheadcodetds.SelectedIndexChanged
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and account_code='" & cmbacheadcodetds.Text & "'"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and account_code='" & cmbacheadcodetds.Text & "'"
         GMod.DataSetRet(sql, "aclist2")
         cmbTdsCode.DataSource = GMod.ds.Tables("aclist2")
         cmbTdsCode.DisplayMember = "account_code"

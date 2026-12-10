@@ -74,15 +74,9 @@ Public Class frmDebitNote
         'End Try
     End Sub
     Sub nxtvno()
-        Dim sql As String
-        Try
-            sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type like '%" & voutype.Text & "%'"
-            GMod.DataSetRet(sql, "vno8")
-            lblvouno.Text = ds.Tables("vno8").Rows(0)(0)
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        lblvouno.Text = VoucherNumber.NextForForm(voutype.Text)
     End Sub
     Sub fillheads()
 
@@ -305,6 +299,11 @@ Public Class frmDebitNote
                     cmddel.ExecuteNonQuery()
                 Else
                     nxtvno()
+                    If lblvouno.Text.Trim() = "" Then
+                        sqltrans.Rollback()
+                        MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+                        Exit Sub
+                    End If
                 End If
                 vat = Val(txtSGStamt.Text)
                 cst = Val(txtigstamt.Text)

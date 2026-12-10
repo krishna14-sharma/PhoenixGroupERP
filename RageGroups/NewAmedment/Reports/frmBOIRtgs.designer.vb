@@ -33,16 +33,6 @@ Partial Class frmBOIRtgs
         Me.dgVouchers = New System.Windows.Forms.DataGridView()
         Me.btnShow = New System.Windows.Forms.Button()
         Me.grpSlip = New System.Windows.Forms.GroupBox()
-        Me.pnlBottom = New System.Windows.Forms.Panel()
-        Me.lblOffX = New System.Windows.Forms.Label()
-        Me.nudOffsetX = New System.Windows.Forms.NumericUpDown()
-        Me.lblOffY = New System.Windows.Forms.Label()
-        Me.nudOffsetY = New System.Windows.Forms.NumericUpDown()
-        Me.lblStatus = New System.Windows.Forms.Label()
-        Me.btnPreview = New System.Windows.Forms.Button()
-        Me.btnPrint = New System.Windows.Forms.Button()
-        Me.btnClose = New System.Windows.Forms.Button()
-        Me.picPreview = New System.Windows.Forms.PictureBox()
         Me.lblRemitter = New System.Windows.Forms.Label()
         Me.txtRemitter = New System.Windows.Forms.TextBox()
         Me.lblRemitterAc = New System.Windows.Forms.Label()
@@ -79,11 +69,21 @@ Partial Class frmBOIRtgs
         Me.txtAmount = New System.Windows.Forms.TextBox()
         Me.lblWords = New System.Windows.Forms.Label()
         Me.txtWords = New System.Windows.Forms.TextBox()
+        Me.pnlBottom = New System.Windows.Forms.Panel()
+        Me.lblOffX = New System.Windows.Forms.Label()
+        Me.nudOffsetX = New System.Windows.Forms.NumericUpDown()
+        Me.lblOffY = New System.Windows.Forms.Label()
+        Me.nudOffsetY = New System.Windows.Forms.NumericUpDown()
+        Me.lblStatus = New System.Windows.Forms.Label()
+        Me.btnPreview = New System.Windows.Forms.Button()
+        Me.btnPrint = New System.Windows.Forms.Button()
+        Me.btnClose = New System.Windows.Forms.Button()
+        Me.picPreview = New System.Windows.Forms.PictureBox()
         Me.pnlTop.SuspendLayout()
         Me.pnlLeft.SuspendLayout()
+        CType(Me.dgVouchers, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.grpSlip.SuspendLayout()
         Me.pnlBottom.SuspendLayout()
-        CType(Me.dgVouchers, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.nudOffsetX, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.nudOffsetY, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.picPreview, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -91,19 +91,25 @@ Partial Class frmBOIRtgs
         '
         'pnlTop
         '
-        Me.pnlTop.Controls.AddRange(New System.Windows.Forms.Control() {Me.lblBankCaption, Me.cmbBank, Me.lblSearch, Me.txtSearch, Me.btnRefresh})
+        Me.pnlTop.Controls.Add(Me.lblBankCaption)
+        Me.pnlTop.Controls.Add(Me.cmbBank)
+        Me.pnlTop.Controls.Add(Me.lblSearch)
+        Me.pnlTop.Controls.Add(Me.txtSearch)
+        Me.pnlTop.Controls.Add(Me.btnRefresh)
         Me.pnlTop.Dock = System.Windows.Forms.DockStyle.Top
         Me.pnlTop.Location = New System.Drawing.Point(0, 0)
-        Me.pnlTop.Size = New System.Drawing.Size(1280, 46)
         Me.pnlTop.Name = "pnlTop"
-        Me.pnlTop.TabIndex = 0
         Me.pnlTop.Padding = New System.Windows.Forms.Padding(8)
+        Me.pnlTop.Size = New System.Drawing.Size(1280, 46)
+        Me.pnlTop.TabIndex = 0
         '
         'lblBankCaption
         '
         Me.lblBankCaption.AutoSize = True
         Me.lblBankCaption.Location = New System.Drawing.Point(12, 15)
         Me.lblBankCaption.Name = "lblBankCaption"
+        Me.lblBankCaption.Size = New System.Drawing.Size(105, 13)
+        Me.lblBankCaption.TabIndex = 0
         Me.lblBankCaption.Text = "Bank Account (BOI):"
         '
         'cmbBank
@@ -111,8 +117,8 @@ Partial Class frmBOIRtgs
         Me.cmbBank.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cmbBank.FormattingEnabled = True
         Me.cmbBank.Location = New System.Drawing.Point(140, 11)
-        Me.cmbBank.Size = New System.Drawing.Size(320, 24)
         Me.cmbBank.Name = "cmbBank"
+        Me.cmbBank.Size = New System.Drawing.Size(320, 21)
         Me.cmbBank.TabIndex = 1
         '
         'lblSearch
@@ -120,381 +126,433 @@ Partial Class frmBOIRtgs
         Me.lblSearch.AutoSize = True
         Me.lblSearch.Location = New System.Drawing.Point(480, 15)
         Me.lblSearch.Name = "lblSearch"
+        Me.lblSearch.Size = New System.Drawing.Size(44, 13)
+        Me.lblSearch.TabIndex = 2
         Me.lblSearch.Text = "Search:"
         '
         'txtSearch
         '
         Me.txtSearch.Location = New System.Drawing.Point(532, 11)
-        Me.txtSearch.Size = New System.Drawing.Size(220, 24)
         Me.txtSearch.Name = "txtSearch"
+        Me.txtSearch.Size = New System.Drawing.Size(220, 20)
         Me.txtSearch.TabIndex = 2
         '
         'btnRefresh
         '
         Me.btnRefresh.Location = New System.Drawing.Point(762, 9)
-        Me.btnRefresh.Size = New System.Drawing.Size(90, 28)
         Me.btnRefresh.Name = "btnRefresh"
+        Me.btnRefresh.Size = New System.Drawing.Size(90, 28)
         Me.btnRefresh.TabIndex = 3
         Me.btnRefresh.Text = "&Refresh"
         Me.btnRefresh.UseVisualStyleBackColor = True
         '
         'pnlLeft
         '
-        Me.pnlLeft.Controls.AddRange(New System.Windows.Forms.Control() {Me.lblVouchers, Me.dgVouchers, Me.btnShow, Me.grpSlip})
+        Me.pnlLeft.AutoScroll = True
+        Me.pnlLeft.Controls.Add(Me.lblVouchers)
+        Me.pnlLeft.Controls.Add(Me.dgVouchers)
+        Me.pnlLeft.Controls.Add(Me.btnShow)
+        Me.pnlLeft.Controls.Add(Me.grpSlip)
         Me.pnlLeft.Dock = System.Windows.Forms.DockStyle.Left
         Me.pnlLeft.Location = New System.Drawing.Point(0, 46)
-        Me.pnlLeft.Size = New System.Drawing.Size(500, 660)
         Me.pnlLeft.Name = "pnlLeft"
+        Me.pnlLeft.Size = New System.Drawing.Size(500, 653)
         Me.pnlLeft.TabIndex = 1
-        Me.pnlLeft.AutoScroll = True
         '
         'lblVouchers
         '
         Me.lblVouchers.AutoSize = True
         Me.lblVouchers.Location = New System.Drawing.Point(10, 6)
         Me.lblVouchers.Name = "lblVouchers"
+        Me.lblVouchers.Size = New System.Drawing.Size(223, 13)
+        Me.lblVouchers.TabIndex = 0
         Me.lblVouchers.Text = "Bank vouchers (double-click or Enter to load):"
         '
         'dgVouchers
         '
         Me.dgVouchers.AllowUserToAddRows = False
         Me.dgVouchers.AllowUserToDeleteRows = False
+        Me.dgVouchers.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.dgVouchers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.dgVouchers.Location = New System.Drawing.Point(10, 26)
+        Me.dgVouchers.MultiSelect = False
+        Me.dgVouchers.Name = "dgVouchers"
         Me.dgVouchers.ReadOnly = True
         Me.dgVouchers.RowHeadersVisible = False
-        Me.dgVouchers.MultiSelect = False
         Me.dgVouchers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.dgVouchers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.dgVouchers.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.dgVouchers.Location = New System.Drawing.Point(10, 26)
         Me.dgVouchers.Size = New System.Drawing.Size(460, 170)
-        Me.dgVouchers.Name = "dgVouchers"
         Me.dgVouchers.TabIndex = 0
         '
         'btnShow
         '
         Me.btnShow.Location = New System.Drawing.Point(370, 200)
-        Me.btnShow.Size = New System.Drawing.Size(100, 28)
         Me.btnShow.Name = "btnShow"
+        Me.btnShow.Size = New System.Drawing.Size(100, 28)
         Me.btnShow.TabIndex = 1
         Me.btnShow.Text = "&Show"
         Me.btnShow.UseVisualStyleBackColor = True
         '
         'grpSlip
         '
-        Me.grpSlip.Controls.AddRange(New System.Windows.Forms.Control() {Me.lblRemitter, Me.txtRemitter, Me.lblRemitterAc, Me.txtRemitterAc, Me.lblOurBranch, Me.txtOurBranch, Me.lblFrom, Me.txtFrom, Me.lblRemAddress, Me.txtRemAddress, Me.lblMobile, Me.txtMobile, Me.lblSignatory, Me.txtSignatory, Me.lblDate, Me.dtpDate, Me.lblParty, Me.cmbParty, Me.lblPartyBank, Me.cmbPartyBank, Me.lblName, Me.txtName, Me.lblBenAc, Me.txtBenAc, Me.lblIfsc, Me.txtIfsc, Me.lblBenBank, Me.txtBenBank, Me.lblBenBranch, Me.txtBenBranch, Me.lblChqNo, Me.txtChqNo, Me.lblAmount, Me.txtAmount, Me.lblWords, Me.txtWords})
-        Me.grpSlip.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.grpSlip.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.grpSlip.Controls.Add(Me.lblRemitter)
+        Me.grpSlip.Controls.Add(Me.txtRemitter)
+        Me.grpSlip.Controls.Add(Me.lblRemitterAc)
+        Me.grpSlip.Controls.Add(Me.txtRemitterAc)
+        Me.grpSlip.Controls.Add(Me.lblOurBranch)
+        Me.grpSlip.Controls.Add(Me.txtOurBranch)
+        Me.grpSlip.Controls.Add(Me.lblFrom)
+        Me.grpSlip.Controls.Add(Me.txtFrom)
+        Me.grpSlip.Controls.Add(Me.lblRemAddress)
+        Me.grpSlip.Controls.Add(Me.txtRemAddress)
+        Me.grpSlip.Controls.Add(Me.lblMobile)
+        Me.grpSlip.Controls.Add(Me.txtMobile)
+        Me.grpSlip.Controls.Add(Me.lblSignatory)
+        Me.grpSlip.Controls.Add(Me.txtSignatory)
+        Me.grpSlip.Controls.Add(Me.lblDate)
+        Me.grpSlip.Controls.Add(Me.dtpDate)
+        Me.grpSlip.Controls.Add(Me.lblParty)
+        Me.grpSlip.Controls.Add(Me.cmbParty)
+        Me.grpSlip.Controls.Add(Me.lblPartyBank)
+        Me.grpSlip.Controls.Add(Me.cmbPartyBank)
+        Me.grpSlip.Controls.Add(Me.lblName)
+        Me.grpSlip.Controls.Add(Me.txtName)
+        Me.grpSlip.Controls.Add(Me.lblBenAc)
+        Me.grpSlip.Controls.Add(Me.txtBenAc)
+        Me.grpSlip.Controls.Add(Me.lblIfsc)
+        Me.grpSlip.Controls.Add(Me.txtIfsc)
+        Me.grpSlip.Controls.Add(Me.lblBenBank)
+        Me.grpSlip.Controls.Add(Me.txtBenBank)
+        Me.grpSlip.Controls.Add(Me.lblBenBranch)
+        Me.grpSlip.Controls.Add(Me.txtBenBranch)
+        Me.grpSlip.Controls.Add(Me.lblChqNo)
+        Me.grpSlip.Controls.Add(Me.txtChqNo)
+        Me.grpSlip.Controls.Add(Me.lblAmount)
+        Me.grpSlip.Controls.Add(Me.txtAmount)
+        Me.grpSlip.Controls.Add(Me.lblWords)
+        Me.grpSlip.Controls.Add(Me.txtWords)
         Me.grpSlip.Location = New System.Drawing.Point(10, 232)
-        Me.grpSlip.Size = New System.Drawing.Size(460, 559)
         Me.grpSlip.Name = "grpSlip"
+        Me.grpSlip.Size = New System.Drawing.Size(460, 559)
         Me.grpSlip.TabIndex = 2
+        Me.grpSlip.TabStop = False
         Me.grpSlip.Text = "Slip details (you can edit before printing)"
         '
         'lblRemitter
         '
-        Me.lblRemitter.AutoSize = False
         Me.lblRemitter.Location = New System.Drawing.Point(10, 24)
-        Me.lblRemitter.Size = New System.Drawing.Size(150, 20)
-        Me.lblRemitter.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblRemitter.Name = "lblRemitter"
+        Me.lblRemitter.Size = New System.Drawing.Size(150, 20)
+        Me.lblRemitter.TabIndex = 0
         Me.lblRemitter.Text = "Applicant (our A/c title):"
+        Me.lblRemitter.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtRemitter
         '
         Me.txtRemitter.Location = New System.Drawing.Point(165, 22)
-        Me.txtRemitter.Size = New System.Drawing.Size(282, 24)
         Me.txtRemitter.Name = "txtRemitter"
+        Me.txtRemitter.Size = New System.Drawing.Size(282, 20)
         Me.txtRemitter.TabIndex = 0
         '
         'lblRemitterAc
         '
-        Me.lblRemitterAc.AutoSize = False
         Me.lblRemitterAc.Location = New System.Drawing.Point(10, 51)
-        Me.lblRemitterAc.Size = New System.Drawing.Size(150, 20)
-        Me.lblRemitterAc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblRemitterAc.Name = "lblRemitterAc"
+        Me.lblRemitterAc.Size = New System.Drawing.Size(150, 20)
+        Me.lblRemitterAc.TabIndex = 1
         Me.lblRemitterAc.Text = "Our BOI A/c No.:"
+        Me.lblRemitterAc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtRemitterAc
         '
         Me.txtRemitterAc.Location = New System.Drawing.Point(165, 49)
-        Me.txtRemitterAc.Size = New System.Drawing.Size(282, 24)
         Me.txtRemitterAc.Name = "txtRemitterAc"
+        Me.txtRemitterAc.Size = New System.Drawing.Size(282, 20)
         Me.txtRemitterAc.TabIndex = 1
         '
         'lblOurBranch
         '
-        Me.lblOurBranch.AutoSize = False
         Me.lblOurBranch.Location = New System.Drawing.Point(10, 78)
-        Me.lblOurBranch.Size = New System.Drawing.Size(150, 20)
-        Me.lblOurBranch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblOurBranch.Name = "lblOurBranch"
+        Me.lblOurBranch.Size = New System.Drawing.Size(150, 20)
+        Me.lblOurBranch.TabIndex = 2
         Me.lblOurBranch.Text = "Our BOI Branch:"
+        Me.lblOurBranch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtOurBranch
         '
         Me.txtOurBranch.Location = New System.Drawing.Point(165, 76)
-        Me.txtOurBranch.Size = New System.Drawing.Size(282, 24)
         Me.txtOurBranch.Name = "txtOurBranch"
+        Me.txtOurBranch.Size = New System.Drawing.Size(282, 20)
         Me.txtOurBranch.TabIndex = 2
         '
         'lblFrom
         '
-        Me.lblFrom.AutoSize = False
         Me.lblFrom.Location = New System.Drawing.Point(10, 105)
-        Me.lblFrom.Size = New System.Drawing.Size(150, 20)
-        Me.lblFrom.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblFrom.Name = "lblFrom"
+        Me.lblFrom.Size = New System.Drawing.Size(150, 20)
+        Me.lblFrom.TabIndex = 3
         Me.lblFrom.Text = "From (counterfoil):"
+        Me.lblFrom.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtFrom
         '
         Me.txtFrom.Location = New System.Drawing.Point(165, 103)
-        Me.txtFrom.Size = New System.Drawing.Size(282, 24)
         Me.txtFrom.Name = "txtFrom"
+        Me.txtFrom.Size = New System.Drawing.Size(282, 20)
         Me.txtFrom.TabIndex = 3
         '
         'lblRemAddress
         '
-        Me.lblRemAddress.AutoSize = False
         Me.lblRemAddress.Location = New System.Drawing.Point(10, 132)
-        Me.lblRemAddress.Size = New System.Drawing.Size(150, 20)
-        Me.lblRemAddress.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblRemAddress.Name = "lblRemAddress"
+        Me.lblRemAddress.Size = New System.Drawing.Size(150, 20)
+        Me.lblRemAddress.TabIndex = 4
         Me.lblRemAddress.Text = "Our Address:"
+        Me.lblRemAddress.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtRemAddress
         '
         Me.txtRemAddress.Location = New System.Drawing.Point(165, 130)
-        Me.txtRemAddress.Size = New System.Drawing.Size(282, 44)
-        Me.txtRemAddress.Name = "txtRemAddress"
-        Me.txtRemAddress.TabIndex = 4
         Me.txtRemAddress.Multiline = True
+        Me.txtRemAddress.Name = "txtRemAddress"
+        Me.txtRemAddress.Size = New System.Drawing.Size(282, 44)
+        Me.txtRemAddress.TabIndex = 4
         '
         'lblMobile
         '
-        Me.lblMobile.AutoSize = False
         Me.lblMobile.Location = New System.Drawing.Point(10, 179)
-        Me.lblMobile.Size = New System.Drawing.Size(150, 20)
-        Me.lblMobile.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblMobile.Name = "lblMobile"
+        Me.lblMobile.Size = New System.Drawing.Size(150, 20)
+        Me.lblMobile.TabIndex = 5
         Me.lblMobile.Text = "Tel/Mob. No.:"
+        Me.lblMobile.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtMobile
         '
         Me.txtMobile.Location = New System.Drawing.Point(165, 177)
-        Me.txtMobile.Size = New System.Drawing.Size(282, 24)
-        Me.txtMobile.Name = "txtMobile"
-        Me.txtMobile.TabIndex = 5
         Me.txtMobile.MaxLength = 15
+        Me.txtMobile.Name = "txtMobile"
+        Me.txtMobile.Size = New System.Drawing.Size(282, 20)
+        Me.txtMobile.TabIndex = 5
         '
         'lblSignatory
         '
-        Me.lblSignatory.AutoSize = False
         Me.lblSignatory.Location = New System.Drawing.Point(10, 206)
-        Me.lblSignatory.Size = New System.Drawing.Size(150, 20)
-        Me.lblSignatory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblSignatory.Name = "lblSignatory"
+        Me.lblSignatory.Size = New System.Drawing.Size(150, 20)
+        Me.lblSignatory.TabIndex = 6
         Me.lblSignatory.Text = "Signatory:"
+        Me.lblSignatory.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtSignatory
         '
         Me.txtSignatory.Location = New System.Drawing.Point(165, 204)
-        Me.txtSignatory.Size = New System.Drawing.Size(282, 24)
         Me.txtSignatory.Name = "txtSignatory"
+        Me.txtSignatory.Size = New System.Drawing.Size(282, 20)
         Me.txtSignatory.TabIndex = 6
         '
         'lblDate
         '
-        Me.lblDate.AutoSize = False
         Me.lblDate.Location = New System.Drawing.Point(10, 233)
-        Me.lblDate.Size = New System.Drawing.Size(150, 20)
-        Me.lblDate.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblDate.Name = "lblDate"
+        Me.lblDate.Size = New System.Drawing.Size(150, 20)
+        Me.lblDate.TabIndex = 7
         Me.lblDate.Text = "Date:"
+        Me.lblDate.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'dtpDate
         '
-        Me.dtpDate.Location = New System.Drawing.Point(165, 231)
-        Me.dtpDate.Size = New System.Drawing.Size(282, 24)
-        Me.dtpDate.Name = "dtpDate"
-        Me.dtpDate.TabIndex = 7
-        Me.dtpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom
         Me.dtpDate.CustomFormat = "dd/MM/yyyy"
+        Me.dtpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+        Me.dtpDate.Location = New System.Drawing.Point(165, 231)
+        Me.dtpDate.Name = "dtpDate"
+        Me.dtpDate.Size = New System.Drawing.Size(282, 20)
+        Me.dtpDate.TabIndex = 7
         '
         'lblParty
         '
-        Me.lblParty.AutoSize = False
         Me.lblParty.Location = New System.Drawing.Point(10, 260)
-        Me.lblParty.Size = New System.Drawing.Size(150, 20)
-        Me.lblParty.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblParty.Name = "lblParty"
+        Me.lblParty.Size = New System.Drawing.Size(150, 20)
+        Me.lblParty.TabIndex = 8
         Me.lblParty.Text = "Beneficiary Party:"
+        Me.lblParty.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'cmbParty
         '
-        Me.cmbParty.Location = New System.Drawing.Point(165, 258)
-        Me.cmbParty.Size = New System.Drawing.Size(282, 24)
-        Me.cmbParty.Name = "cmbParty"
-        Me.cmbParty.TabIndex = 8
         Me.cmbParty.FormattingEnabled = True
+        Me.cmbParty.Location = New System.Drawing.Point(165, 258)
+        Me.cmbParty.Name = "cmbParty"
+        Me.cmbParty.Size = New System.Drawing.Size(282, 21)
+        Me.cmbParty.TabIndex = 8
         '
         'lblPartyBank
         '
-        Me.lblPartyBank.AutoSize = False
         Me.lblPartyBank.Location = New System.Drawing.Point(10, 287)
-        Me.lblPartyBank.Size = New System.Drawing.Size(150, 20)
-        Me.lblPartyBank.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblPartyBank.Name = "lblPartyBank"
+        Me.lblPartyBank.Size = New System.Drawing.Size(150, 20)
+        Me.lblPartyBank.TabIndex = 9
         Me.lblPartyBank.Text = "Party Bank A/c:"
+        Me.lblPartyBank.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'cmbPartyBank
         '
-        Me.cmbPartyBank.Location = New System.Drawing.Point(165, 285)
-        Me.cmbPartyBank.Size = New System.Drawing.Size(282, 24)
-        Me.cmbPartyBank.Name = "cmbPartyBank"
-        Me.cmbPartyBank.TabIndex = 9
         Me.cmbPartyBank.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
         Me.cmbPartyBank.FormattingEnabled = True
+        Me.cmbPartyBank.Location = New System.Drawing.Point(165, 285)
+        Me.cmbPartyBank.Name = "cmbPartyBank"
+        Me.cmbPartyBank.Size = New System.Drawing.Size(282, 21)
+        Me.cmbPartyBank.TabIndex = 9
         '
         'lblName
         '
-        Me.lblName.AutoSize = False
         Me.lblName.Location = New System.Drawing.Point(10, 314)
-        Me.lblName.Size = New System.Drawing.Size(150, 20)
-        Me.lblName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblName.Name = "lblName"
+        Me.lblName.Size = New System.Drawing.Size(150, 20)
+        Me.lblName.TabIndex = 10
         Me.lblName.Text = "Beneficiary Name:"
+        Me.lblName.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtName
         '
         Me.txtName.Location = New System.Drawing.Point(165, 312)
-        Me.txtName.Size = New System.Drawing.Size(282, 24)
         Me.txtName.Name = "txtName"
+        Me.txtName.Size = New System.Drawing.Size(282, 20)
         Me.txtName.TabIndex = 10
         '
         'lblBenAc
         '
-        Me.lblBenAc.AutoSize = False
         Me.lblBenAc.Location = New System.Drawing.Point(10, 341)
-        Me.lblBenAc.Size = New System.Drawing.Size(150, 20)
-        Me.lblBenAc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblBenAc.Name = "lblBenAc"
+        Me.lblBenAc.Size = New System.Drawing.Size(150, 20)
+        Me.lblBenAc.TabIndex = 11
         Me.lblBenAc.Text = "Beneficiary A/c No.:"
+        Me.lblBenAc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtBenAc
         '
         Me.txtBenAc.Location = New System.Drawing.Point(165, 339)
-        Me.txtBenAc.Size = New System.Drawing.Size(282, 24)
         Me.txtBenAc.Name = "txtBenAc"
+        Me.txtBenAc.Size = New System.Drawing.Size(282, 20)
         Me.txtBenAc.TabIndex = 11
         '
         'lblIfsc
         '
-        Me.lblIfsc.AutoSize = False
         Me.lblIfsc.Location = New System.Drawing.Point(10, 368)
-        Me.lblIfsc.Size = New System.Drawing.Size(150, 20)
-        Me.lblIfsc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblIfsc.Name = "lblIfsc"
+        Me.lblIfsc.Size = New System.Drawing.Size(150, 20)
+        Me.lblIfsc.TabIndex = 12
         Me.lblIfsc.Text = "IFSC Code:"
+        Me.lblIfsc.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtIfsc
         '
-        Me.txtIfsc.Location = New System.Drawing.Point(165, 366)
-        Me.txtIfsc.Size = New System.Drawing.Size(282, 24)
-        Me.txtIfsc.Name = "txtIfsc"
-        Me.txtIfsc.TabIndex = 12
         Me.txtIfsc.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper
+        Me.txtIfsc.Location = New System.Drawing.Point(165, 366)
         Me.txtIfsc.MaxLength = 11
+        Me.txtIfsc.Name = "txtIfsc"
+        Me.txtIfsc.Size = New System.Drawing.Size(282, 20)
+        Me.txtIfsc.TabIndex = 12
         '
         'lblBenBank
         '
-        Me.lblBenBank.AutoSize = False
         Me.lblBenBank.Location = New System.Drawing.Point(10, 395)
-        Me.lblBenBank.Size = New System.Drawing.Size(150, 20)
-        Me.lblBenBank.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblBenBank.Name = "lblBenBank"
+        Me.lblBenBank.Size = New System.Drawing.Size(150, 20)
+        Me.lblBenBank.TabIndex = 13
         Me.lblBenBank.Text = "Bank:"
+        Me.lblBenBank.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtBenBank
         '
         Me.txtBenBank.Location = New System.Drawing.Point(165, 393)
-        Me.txtBenBank.Size = New System.Drawing.Size(282, 24)
         Me.txtBenBank.Name = "txtBenBank"
+        Me.txtBenBank.Size = New System.Drawing.Size(282, 20)
         Me.txtBenBank.TabIndex = 13
         '
         'lblBenBranch
         '
-        Me.lblBenBranch.AutoSize = False
         Me.lblBenBranch.Location = New System.Drawing.Point(10, 422)
-        Me.lblBenBranch.Size = New System.Drawing.Size(150, 20)
-        Me.lblBenBranch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblBenBranch.Name = "lblBenBranch"
+        Me.lblBenBranch.Size = New System.Drawing.Size(150, 20)
+        Me.lblBenBranch.TabIndex = 14
         Me.lblBenBranch.Text = "Branch:"
+        Me.lblBenBranch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtBenBranch
         '
         Me.txtBenBranch.Location = New System.Drawing.Point(165, 420)
-        Me.txtBenBranch.Size = New System.Drawing.Size(282, 24)
         Me.txtBenBranch.Name = "txtBenBranch"
+        Me.txtBenBranch.Size = New System.Drawing.Size(282, 20)
         Me.txtBenBranch.TabIndex = 14
         '
         'lblChqNo
         '
-        Me.lblChqNo.AutoSize = False
         Me.lblChqNo.Location = New System.Drawing.Point(10, 449)
-        Me.lblChqNo.Size = New System.Drawing.Size(150, 20)
-        Me.lblChqNo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblChqNo.Name = "lblChqNo"
+        Me.lblChqNo.Size = New System.Drawing.Size(150, 20)
+        Me.lblChqNo.TabIndex = 15
         Me.lblChqNo.Text = "Cheque No.:"
+        Me.lblChqNo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtChqNo
         '
         Me.txtChqNo.Location = New System.Drawing.Point(165, 447)
-        Me.txtChqNo.Size = New System.Drawing.Size(282, 24)
         Me.txtChqNo.Name = "txtChqNo"
+        Me.txtChqNo.Size = New System.Drawing.Size(282, 20)
         Me.txtChqNo.TabIndex = 15
         '
         'lblAmount
         '
-        Me.lblAmount.AutoSize = False
         Me.lblAmount.Location = New System.Drawing.Point(10, 476)
-        Me.lblAmount.Size = New System.Drawing.Size(150, 20)
-        Me.lblAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblAmount.Name = "lblAmount"
+        Me.lblAmount.Size = New System.Drawing.Size(150, 20)
+        Me.lblAmount.TabIndex = 16
         Me.lblAmount.Text = "Amount Rs.:"
+        Me.lblAmount.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtAmount
         '
         Me.txtAmount.Location = New System.Drawing.Point(165, 474)
-        Me.txtAmount.Size = New System.Drawing.Size(282, 24)
         Me.txtAmount.Name = "txtAmount"
+        Me.txtAmount.Size = New System.Drawing.Size(282, 20)
         Me.txtAmount.TabIndex = 16
         Me.txtAmount.TextAlign = System.Windows.Forms.HorizontalAlignment.Right
         '
         'lblWords
         '
-        Me.lblWords.AutoSize = False
         Me.lblWords.Location = New System.Drawing.Point(10, 503)
-        Me.lblWords.Size = New System.Drawing.Size(150, 20)
-        Me.lblWords.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         Me.lblWords.Name = "lblWords"
+        Me.lblWords.Size = New System.Drawing.Size(150, 20)
+        Me.lblWords.TabIndex = 17
         Me.lblWords.Text = "Rupees (in words):"
+        Me.lblWords.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
         '
         'txtWords
         '
         Me.txtWords.Location = New System.Drawing.Point(165, 501)
-        Me.txtWords.Size = New System.Drawing.Size(282, 44)
-        Me.txtWords.Name = "txtWords"
-        Me.txtWords.TabIndex = 17
         Me.txtWords.Multiline = True
+        Me.txtWords.Name = "txtWords"
+        Me.txtWords.Size = New System.Drawing.Size(282, 44)
+        Me.txtWords.TabIndex = 17
         '
         'pnlBottom
         '
-        Me.pnlBottom.Controls.AddRange(New System.Windows.Forms.Control() {Me.lblOffX, Me.nudOffsetX, Me.lblOffY, Me.nudOffsetY, Me.lblStatus, Me.btnPreview, Me.btnPrint, Me.btnClose})
+        Me.pnlBottom.Controls.Add(Me.lblOffX)
+        Me.pnlBottom.Controls.Add(Me.nudOffsetX)
+        Me.pnlBottom.Controls.Add(Me.lblOffY)
+        Me.pnlBottom.Controls.Add(Me.nudOffsetY)
+        Me.pnlBottom.Controls.Add(Me.lblStatus)
+        Me.pnlBottom.Controls.Add(Me.btnPreview)
+        Me.pnlBottom.Controls.Add(Me.btnPrint)
+        Me.pnlBottom.Controls.Add(Me.btnClose)
         Me.pnlBottom.Dock = System.Windows.Forms.DockStyle.Bottom
-        Me.pnlBottom.Location = New System.Drawing.Point(0, 706)
-        Me.pnlBottom.Size = New System.Drawing.Size(1280, 50)
+        Me.pnlBottom.Location = New System.Drawing.Point(0, 699)
         Me.pnlBottom.Name = "pnlBottom"
+        Me.pnlBottom.Size = New System.Drawing.Size(1280, 50)
         Me.pnlBottom.TabIndex = 2
         '
         'lblOffX
@@ -502,52 +560,58 @@ Partial Class frmBOIRtgs
         Me.lblOffX.AutoSize = True
         Me.lblOffX.Location = New System.Drawing.Point(10, 17)
         Me.lblOffX.Name = "lblOffX"
+        Me.lblOffX.Size = New System.Drawing.Size(104, 13)
+        Me.lblOffX.TabIndex = 0
         Me.lblOffX.Text = "Printer offset X (mm):"
         '
         'nudOffsetX
         '
         Me.nudOffsetX.DecimalPlaces = 1
         Me.nudOffsetX.Increment = New Decimal(New Integer() {5, 0, 0, 65536})
+        Me.nudOffsetX.Location = New System.Drawing.Point(132, 14)
         Me.nudOffsetX.Maximum = New Decimal(New Integer() {60, 0, 0, 0})
         Me.nudOffsetX.Minimum = New Decimal(New Integer() {60, 0, 0, -2147483648})
-        Me.nudOffsetX.Location = New System.Drawing.Point(132, 14)
-        Me.nudOffsetX.Size = New System.Drawing.Size(64, 24)
         Me.nudOffsetX.Name = "nudOffsetX"
+        Me.nudOffsetX.Size = New System.Drawing.Size(64, 20)
         Me.nudOffsetX.TabIndex = 0
-        '
-        'nudOffsetY
-        '
-        Me.nudOffsetY.DecimalPlaces = 1
-        Me.nudOffsetY.Increment = New Decimal(New Integer() {5, 0, 0, 65536})
-        Me.nudOffsetY.Maximum = New Decimal(New Integer() {60, 0, 0, 0})
-        Me.nudOffsetY.Minimum = New Decimal(New Integer() {60, 0, 0, -2147483648})
-        Me.nudOffsetY.Location = New System.Drawing.Point(290, 14)
-        Me.nudOffsetY.Size = New System.Drawing.Size(64, 24)
-        Me.nudOffsetY.Name = "nudOffsetY"
-        Me.nudOffsetY.TabIndex = 1
         '
         'lblOffY
         '
         Me.lblOffY.AutoSize = True
         Me.lblOffY.Location = New System.Drawing.Point(240, 17)
         Me.lblOffY.Name = "lblOffY"
+        Me.lblOffY.Size = New System.Drawing.Size(42, 13)
+        Me.lblOffY.TabIndex = 1
         Me.lblOffY.Text = "Y (mm):"
+        '
+        'nudOffsetY
+        '
+        Me.nudOffsetY.DecimalPlaces = 1
+        Me.nudOffsetY.Increment = New Decimal(New Integer() {5, 0, 0, 65536})
+        Me.nudOffsetY.Location = New System.Drawing.Point(290, 14)
+        Me.nudOffsetY.Maximum = New Decimal(New Integer() {60, 0, 0, 0})
+        Me.nudOffsetY.Minimum = New Decimal(New Integer() {60, 0, 0, -2147483648})
+        Me.nudOffsetY.Name = "nudOffsetY"
+        Me.nudOffsetY.Size = New System.Drawing.Size(64, 20)
+        Me.nudOffsetY.TabIndex = 1
         '
         'lblStatus
         '
+        Me.lblStatus.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) _
+            Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblStatus.AutoEllipsis = True
-        Me.lblStatus.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Left) Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.lblStatus.Location = New System.Drawing.Point(380, 17)
-        Me.lblStatus.Size = New System.Drawing.Size(550, 20)
         Me.lblStatus.Name = "lblStatus"
+        Me.lblStatus.Size = New System.Drawing.Size(550, 20)
+        Me.lblStatus.TabIndex = 2
         Me.lblStatus.Text = "Pick a voucher and press Show."
         '
         'btnPreview
         '
         Me.btnPreview.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnPreview.Location = New System.Drawing.Point(940, 10)
-        Me.btnPreview.Size = New System.Drawing.Size(104, 30)
         Me.btnPreview.Name = "btnPreview"
+        Me.btnPreview.Size = New System.Drawing.Size(104, 30)
         Me.btnPreview.TabIndex = 3
         Me.btnPreview.Text = "Preview"
         Me.btnPreview.UseVisualStyleBackColor = True
@@ -556,8 +620,8 @@ Partial Class frmBOIRtgs
         '
         Me.btnPrint.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
         Me.btnPrint.Location = New System.Drawing.Point(1050, 10)
-        Me.btnPrint.Size = New System.Drawing.Size(104, 30)
         Me.btnPrint.Name = "btnPrint"
+        Me.btnPrint.Size = New System.Drawing.Size(104, 30)
         Me.btnPrint.TabIndex = 4
         Me.btnPrint.Text = "&Print"
         Me.btnPrint.UseVisualStyleBackColor = True
@@ -565,9 +629,10 @@ Partial Class frmBOIRtgs
         'btnClose
         '
         Me.btnClose.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel
         Me.btnClose.Location = New System.Drawing.Point(1160, 10)
-        Me.btnClose.Size = New System.Drawing.Size(104, 30)
         Me.btnClose.Name = "btnClose"
+        Me.btnClose.Size = New System.Drawing.Size(104, 30)
         Me.btnClose.TabIndex = 5
         Me.btnClose.Text = "&Close"
         Me.btnClose.UseVisualStyleBackColor = True
@@ -577,15 +642,17 @@ Partial Class frmBOIRtgs
         Me.picPreview.BackColor = System.Drawing.Color.FromArgb(CType(CType(226, Byte), Integer), CType(CType(230, Byte), Integer), CType(CType(236, Byte), Integer))
         Me.picPreview.Dock = System.Windows.Forms.DockStyle.Fill
         Me.picPreview.Location = New System.Drawing.Point(500, 46)
-        Me.picPreview.Size = New System.Drawing.Size(780, 660)
         Me.picPreview.Name = "picPreview"
+        Me.picPreview.Size = New System.Drawing.Size(780, 653)
+        Me.picPreview.TabIndex = 0
         Me.picPreview.TabStop = False
         '
         'frmBOIRtgs
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1280, 756)
+        Me.CancelButton = Me.btnClose
+        Me.ClientSize = New System.Drawing.Size(1280, 749)
         Me.Controls.Add(Me.picPreview)
         Me.Controls.Add(Me.pnlLeft)
         Me.Controls.Add(Me.pnlBottom)
@@ -595,19 +662,18 @@ Partial Class frmBOIRtgs
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "Bank of India RTGS / Star Insta Remit"
         Me.WindowState = System.Windows.Forms.FormWindowState.Maximized
-        Me.CancelButton = Me.btnClose
-        CType(Me.dgVouchers, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.nudOffsetX, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.nudOffsetY, System.ComponentModel.ISupportInitialize).EndInit()
-        CType(Me.picPreview, System.ComponentModel.ISupportInitialize).EndInit()
         Me.pnlTop.ResumeLayout(False)
         Me.pnlTop.PerformLayout()
         Me.pnlLeft.ResumeLayout(False)
         Me.pnlLeft.PerformLayout()
+        CType(Me.dgVouchers, System.ComponentModel.ISupportInitialize).EndInit()
         Me.grpSlip.ResumeLayout(False)
         Me.grpSlip.PerformLayout()
         Me.pnlBottom.ResumeLayout(False)
         Me.pnlBottom.PerformLayout()
+        CType(Me.nudOffsetX, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.nudOffsetY, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.picPreview, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 
     End Sub

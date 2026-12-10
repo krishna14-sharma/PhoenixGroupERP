@@ -51,7 +51,7 @@ Public Class frmPurchaseHatchries
         Me.Text = Me.Text & "    " & "[" & GMod.Cmpname & "]"
         dgSaleVoucher.Rows.Add()
         Dim Sql As String
-        Sql = " select account_code, account_head_name, group_name, phone, remark1, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name in ('INTERNAL PARTY','CUSTOMER','CANCELLED','PARTNERS CAPITAL') and Area_Code='" & ComboBox2.Text & "'"
+        Sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name in ('INTERNAL PARTY','CUSTOMER','CANCELLED','PARTNERS CAPITAL') and Area_Code='" & ComboBox2.Text & "'"
         GMod.DataSetRet(Sql, "aclist1")
 
         cmbacheadcode.DataSource = GMod.ds.Tables("aclist1")
@@ -74,7 +74,7 @@ Public Class frmPurchaseHatchries
 
         txtinvoiceno.Text = lblno.Text
 
-        Sql = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where Group_name like  '%PURCHASE%'"
+        Sql = " select * from " & GMod.ACC_HEAD & " where Group_name like  '%PURCHASE%'"
         GMod.DataSetRet(Sql, "salehead")
 
         CmbCrCode.DataSource = GMod.ds.Tables("salehead")
@@ -371,6 +371,11 @@ Public Class frmPurchaseHatchries
             Dim narration As String
             If btnsave.Enabled = True Then
                 nxtvno()
+                If txtinvoiceno.Text.Trim() = "" Then
+                    sqltrans.Rollback()
+                    MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+                    Exit Sub
+                End If
             Else
 
             End If
@@ -887,18 +892,9 @@ Public Class frmPurchaseHatchries
     End Sub
     Dim sqlsavecr As String
     Sub nxtvno()
-        Dim sql As String
-        Try
-            sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type = '" & voutype.Text & "'"
-            GMod.DataSetRet(Sql, "vno8")
-            txtinvoiceno.Text = ds.Tables("vno8").Rows(0)(0)
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-
-        If lblno.Text = "" Then
-            Me.Close()
-        End If
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        txtinvoiceno.Text = VoucherNumber.NextForForm(voutype.Text)
     End Sub
     Private Sub btn_modify_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles btn_modify.Click
         Dim k As Integer
@@ -1105,7 +1101,7 @@ Public Class frmPurchaseHatchries
     End Sub
     Public Sub heads()
         Dim Sql As String
-        Sql = " select account_code, account_head_name, group_name, phone, remark1, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name in ('INTERNAL PARTY','CUSTOMER','CANCELLED','PARTNERS CAPITAL') and Area_Code='" & ComboBox2.Text & "'"
+        Sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name in ('INTERNAL PARTY','CUSTOMER','CANCELLED','PARTNERS CAPITAL') and Area_Code='" & ComboBox2.Text & "'"
         GMod.DataSetRet(Sql, "aclist1")
 
         cmbacheadcode.DataSource = GMod.ds.Tables("aclist1")
@@ -1624,7 +1620,7 @@ Public Class frmPurchaseHatchries
     End Sub
 
     Private Sub cmbacheadcodetds_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cmbacheadcodetds.SelectedIndexChanged
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and account_code='" & cmbacheadcodetds.Text & "'"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and account_code='" & cmbacheadcodetds.Text & "'"
         GMod.DataSetRet(sql, "aclist2")
         cmbTdsCode.DataSource = GMod.ds.Tables("aclist2")
         cmbTdsCode.DisplayMember = "account_code"

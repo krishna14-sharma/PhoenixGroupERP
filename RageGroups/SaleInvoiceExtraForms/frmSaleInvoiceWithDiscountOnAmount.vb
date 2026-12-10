@@ -235,6 +235,11 @@ Public Class frmSaleInvoiceWithDiscountOnAmout
         Dim c, h, g, s, pn As String
         Dim narration As String
         nxtvno()
+        If lblno.Text.Trim() = "" Then
+            sqltrans.Rollback()
+            MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+            Exit Sub
+        End If
         txtinvoiceno.Text = lblno.Text
         Try
             'deteleing existing data for new modifyinh
@@ -553,15 +558,9 @@ Public Class frmSaleInvoiceWithDiscountOnAmout
         sqltrans.Dispose()
     End Sub
     Sub nxtvno()
-        Dim sql As String
-        Try
-            sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type='" & voutype.Text & "'"
-            GMod.DataSetRet(Sql, "vno8")
-            lblno.Text = ds.Tables("vno8").Rows(0)(0)
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        lblno.Text = VoucherNumber.NextForForm(voutype.Text)
     End Sub
 
     Private Sub Label8_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Label8.Click

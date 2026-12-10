@@ -63,7 +63,7 @@ Public Class frmBOIRtgs
             dtpDate.Value = GMod.ServerNow().Date
 
             _bankTable = Db.GetTable("select account_code, account_head_name from " & GMod.ACC_HEAD &
-                                     " where Group_name='BANK' order by account_head_name")
+                                     " where Group_name='BANK' and account_code in ('**BA0132','**BABA0250') order by account_head_name")
             cmbBank.DisplayMember = "account_head_name"
             cmbBank.ValueMember = "account_code"
             cmbBank.DataSource = _bankTable

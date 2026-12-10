@@ -68,13 +68,8 @@ Public Class frmExpenses
         cmbvoutype.DisplayMember = "vtype"
 
      
-        _loading = True
-        Try
-            fillArea()
-        Finally
-            _loading = False
-        End Try
-        fillheads()   ' loads the account list once
+        fillArea()
+        fillheads()
         cmbAcHead.Focus()
 
         Label1.Text = cmbvoutype.Text
@@ -101,12 +96,8 @@ Public Class frmExpenses
         cmbVoucherTax.SelectedIndex = 0
 
         'filling partys for tds
-        ' PERF: same rows as the expense-head list just loaded (identical query) - copy it instead of asking the server again.
-        ' A separate copy keeps the party combos independent of the expense-head combos, as before.
-        Dim partyList As DataTable = GMod.ds.Tables("aclist1").Copy()
-        partyList.TableName = "aclist20"
-        If GMod.ds.Tables.Contains("aclist20") Then GMod.ds.Tables.Remove("aclist20")
-        GMod.ds.Tables.Add(partyList)
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'and left(account_code,2) in ('**','" & cmbAreaCode.Text & "')" ' and group_name in ('PARTY','INTERNAL PARTY')"
+        GMod.DataSetRet(sql, "aclist20")
         cmbPartCode.DataSource = GMod.ds.Tables("aclist20")
         cmbPartCode.DisplayMember = "account_code"
         cmbPartyHead.DataSource = GMod.ds.Tables("aclist20")
@@ -115,7 +106,7 @@ Public Class frmExpenses
         cmbPartyGroup.DisplayMember = "group_name"
     End Sub
     Sub fillheads()
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(account_code,2) in ('**','" & cmbAreaCode.Text & "')"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(account_code,2) in ('**','" & cmbAreaCode.Text & "')"
         GMod.DataSetRet(sql, "aclist1")
 
         cmbcode.DataSource = GMod.ds.Tables("aclist1")
@@ -286,14 +277,14 @@ Public Class frmExpenses
             Dim trans As SqlTransaction
             trans = GMod.SqlConn.BeginTransaction
             If btnSave.Enabled = True Then
-                nxtvno()
-                If btnSave.Enabled = True Then
-                    GMod.DataSetRet("select * from " & GMod.VENTRY & " where vou_type= '" & cmbvoutype.Text & "' and vou_no='" & txtvou_no.Text & "'", "ckechVoucher")
-                    If GMod.ds.Tables("ckechVoucher").Rows.Count > 0 Then
-                        MsgBox("Duplicate Voucher", MsgBoxStyle.Critical)
-                        Exit Sub
-                    End If
-                End If
+                ' next voucher number inside the save transaction (never blank, never the same for two users)
+                Try
+                    txtvou_no.Text = VoucherNumber.NextVouNo(GMod.SqlConn, trans, cmbvoutype.Text, GMod.VENTRY)
+                Catch ex As Exception
+                    trans.Rollback()
+                    MsgBox("Could not get the next voucher number. Nothing was saved." & vbCrLf & ex.Message, MsgBoxStyle.Critical)
+                    Exit Sub
+                End Try
             Else
                 Dim cmdel As New SqlCommand("delete from " & GMod.VENTRY & " where vou_type='" & cmbvoutype.Text & "' and vou_no= '" & txtvou_no.Text & "'", GMod.SqlConn, trans)
                 cmdel.ExecuteNonQuery()
@@ -305,6 +296,12 @@ Public Class frmExpenses
                 cmdel2.ExecuteNonQuery()
 
 
+            End If
+            ' never save a voucher without a number
+            If txtvou_no.Text.Trim() = "" Then
+                trans.Rollback()
+                MsgBox("Voucher number is blank. Nothing was saved.", MsgBoxStyle.Critical)
+                Exit Sub
             End If
             '------------------------------------------------------------------------
             Try
@@ -577,10 +574,7 @@ Public Class frmExpenses
         Label6.Text = cmbvoutype.Text
     End Sub
 
-    ' True while Load binds the combos: binding the area / group combos re-loaded the whole account list each time
-    Private _loading As Boolean = False
     Private Sub cmbAreaCode_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmbAreaCode.SelectedIndexChanged
-        If _loading Then Exit Sub
         fillheads()
     End Sub
 
@@ -591,8 +585,7 @@ Public Class frmExpenses
     End Sub
 
     Private Sub cmbgroup_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmbgroup.SelectedIndexChanged
-        If _loading Then Exit Sub
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Area_code in ('**','" & cmbAreaCode.Text & "') and group_name ='" & cmbgroup.Text & "'"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Area_code in ('**','" & cmbAreaCode.Text & "') and group_name ='" & cmbgroup.Text & "'"
         GMod.DataSetRet(sql, "aclist1")
 
         cmbcode.DataSource = GMod.ds.Tables("aclist1")

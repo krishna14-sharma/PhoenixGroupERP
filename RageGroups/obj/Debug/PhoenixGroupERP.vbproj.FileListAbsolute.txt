@@ -2555,3 +2555,5 @@ C:\Users\Administrator\Downloads\PhoenixGroupERP\RageGroups\obj\Debug\PhoenixGro
 C:\Users\Administrator\Downloads\PhoenixGroupERP\RageGroups\obj\Debug\Phoenix_GroupERP.exe
 C:\Users\Administrator\Downloads\PhoenixGroupERP\RageGroups\obj\Debug\Phoenix_GroupERP.xml
 C:\Users\Administrator\Downloads\PhoenixGroupERP\RageGroups\obj\Debug\Phoenix_GroupERP.pdb
+C:\Users\Administrator\Downloads\PhoenixGroupERP\RageGroups\obj\Debug\Phoenix_GroupERP.frmVentryExport.resources
+C:\Users\Administrator\Downloads\PhoenixGroupERP\RageGroups\obj\Debug\Phoenix_GroupERP.frmPurchasePoultrty.resources

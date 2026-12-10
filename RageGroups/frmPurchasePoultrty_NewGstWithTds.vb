@@ -83,19 +83,13 @@ Public Class frmPurchasePoultrty_NewGstWithTds
         'End Try
     End Sub
     Sub nxtvno()
-        Dim sql As String
-        Try
-            sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type = '" & voutype.Text & "'"
-            GMod.DataSetRet(sql, "vno8")
-            lblvouno.Text = ds.Tables("vno8").Rows(0)(0)
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        lblvouno.Text = VoucherNumber.NextForForm(voutype.Text)
     End Sub
     Sub fillheads()
 
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name  in ('PARTY','INTERNAL PARTY')"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name  in ('PARTY','INTERNAL PARTY')"
         GMod.DataSetRet(sql, "aclist4")
         cmbacheadcode.DataSource = GMod.ds.Tables("aclist4")
         cmbacheadcode.DisplayMember = "account_code"
@@ -109,15 +103,15 @@ Public Class frmPurchasePoultrty_NewGstWithTds
         cmbSubGroup.DisplayMember = "sub_group_name"
 
 
-        sql = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name  in ('PARTY')"
-        GMod.DataSetRet(sql, "tblBrokerList")
-        cmbBrokerCode.DataSource = GMod.ds.Tables("tblBrokerList")
-        cmbBrokerCode.DisplayMember = "account_code"
-        cmbBrokerName.DataSource = GMod.ds.Tables("tblBrokerList")
-        cmbBrokerName.DisplayMember = "account_head_name"
+        'sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Group_name  in ('PARTY')"
+        'GMod.DataSetRet(sql, "tblBrokerList")
+        'cmbBrokerCode.DataSource = GMod.ds.Tables("tblBrokerList")
+        'cmbBrokerCode.DisplayMember = "account_code"
+        'cmbBrokerName.DataSource = GMod.ds.Tables("tblBrokerList")
+        'cmbBrokerName.DisplayMember = "account_head_name"
 
 
-        sql = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
         GMod.DataSetRet(sql, "tbliTEMList")
         cmbItemHead.DataSource = GMod.ds.Tables("tbliTEMList")
         cmbItemHead.DisplayMember = "account_head_name"
@@ -375,6 +369,11 @@ Public Class frmPurchasePoultrty_NewGstWithTds
 
                 Else
                     nxtvno()
+                    If lblvouno.Text.Trim() = "" Then
+                        sqltrans.Rollback()
+                        MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+                        Exit Sub
+                    End If
                 End If
                 vat = Val("")
                 cst = Val("")
@@ -931,6 +930,11 @@ Public Class frmPurchasePoultrty_NewGstWithTds
 
                 Else
                     nxtvno()
+                    If lblvouno.Text.Trim() = "" Then
+                        sqltrans.Rollback()
+                        MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+                        Exit Sub
+                    End If
                 End If
                 vat = Val("")
                 cst = Val("")
@@ -1344,7 +1348,7 @@ Public Class frmPurchasePoultrty_NewGstWithTds
         'If cmbferhead.Items.Count = 0 Then
         If Val(txtFreight.Text) > 0 Then
             Dim Sqlfer As String
-            Sqlfer = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            Sqlfer = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(Sqlfer, "A4")
             cmbferhead.DataSource = GMod.ds.Tables("A4")
             cmbferhead.DisplayMember = "account_head_name"
@@ -1508,46 +1512,117 @@ Public Class frmPurchasePoultrty_NewGstWithTds
                     dtpInwdate.Value = CDate(GMod.ds.Tables("pur_modify").Rows(0)("inwdate"))
                     cmbPrdUnit.Text = GMod.ds.Tables("pur_modify").Rows(0)("For_where")
                     cmbacheadcode.Text = GMod.ds.Tables("pur_modify").Rows(0)("party_code")
-                    txtnarration.Text = GMod.ds.Tables("pur_modify").Rows(0)("fr_head")
+                    ' (narration is filled below from the voucher; fr_head is the freight account, not the narration)
+                    ' ---- Modify: bring back every saved value (header, grid, product, TDS, TCS) ----
+                    Dim pr As DataRow = GMod.ds.Tables("pur_modify").Rows(0)
+                    PickCombo(cmbPrdUnit, ModStr(pr("For_where")))
+                    PickCombo(cmbacheadcode, ModStr(pr("party_code")))   ' party name / group follow (same list)
+                    SetVouDate(pr("vou_date"))
+
+                    dgvoucher.Rows.Clear()
                     For j = 0 To GMod.ds.Tables("pur_modify").Rows.Count - 1
+                        Dim r As DataRow = GMod.ds.Tables("pur_modify").Rows(j)
+                        ' same column order as the Add button: the save reads the grid back the same way
                         dgvoucher.Rows.Add()
-                        dgvoucher(0, j).Value = j
-                        dgvoucher(1, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("item_code")
-                        dgvoucher(2, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("item_name")
-                        dgvoucher(3, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("amt")
-                        dgvoucher(4, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("Qty")
-                        dgvoucher(5, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("unit")
-                        dgvoucher(6, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("Rate")
-                        dgvoucher(7, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("lst_rate")
-                        dgvoucher(8, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("porate")
-
-                        dgvoucher(9, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("gst_per")
-                        dgvoucher(10, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("gst_amt")
-                        dgvoucher(11, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("gst_head")
-                        dgvoucher(12, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("gst_code")
-
-                        dgvoucher(13, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("vat_per")
-                        dgvoucher(14, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("varcst_amt")
-                        dgvoucher(15, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("vathead")
-                        dgvoucher(16, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("vatcst_code")
-
-                        dgvoucher(17, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("cst_per")
-                        dgvoucher(18, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("cst_amt")
-                        dgvoucher(19, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("csthead")
-                        dgvoucher(20, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("cst_code")
-
-                        dgvoucher(21, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("form49No")
-                        dgvoucher(22, j).Value = GMod.ds.Tables("pur_modify").Rows(j)("itemname")
-
+                        dgvoucher(0, j).Value = j + 1
+                        dgvoucher(1, j).Value = ModStr(r("item_code"))
+                        dgvoucher(2, j).Value = ModStr(r("item_name"))
+                        dgvoucher(3, j).Value = ModStr(r("amt"))
+                        dgvoucher(4, j).Value = ModStr(r("Qty"))
+                        dgvoucher(5, j).Value = ModStr(r("unit"))
+                        dgvoucher(6, j).Value = ModStr(r("Rate"))
+                        dgvoucher(7, j).Value = ModStr(r("lst_rate"))
+                        dgvoucher(8, j).Value = ModStr(r("porate"))
+                        dgvoucher(9, j).Value = ModStr(r("gst_per"))
+                        dgvoucher(10, j).Value = ModStr(r("gst_amt"))
+                        dgvoucher(11, j).Value = ModStr(r("gst_head"))     ' voucher tax (GST / RCM / -)
+                        dgvoucher(12, j).Value = ModStr(r("gst_code"))     ' tax type (GST / IGST)
+                        dgvoucher(13, j).Value = ""
+                        dgvoucher(14, j).Value = ""
+                        dgvoucher(15, j).Value = ModStr(r("vatcst_code"))  ' W-S / O-S
+                        dgvoucher(16, j).Value = ""
+                        dgvoucher(17, j).Value = ModStr(r("cst_per"))      ' IGST %
+                        dgvoucher(18, j).Value = ModStr(r("cst_amt"))      ' IGST amount
+                        dgvoucher(19, j).Value = ModStr(r("csthead"))
+                        dgvoucher(20, j).Value = ModStr(r("cst_code"))
+                        dgvoucher(21, j).Value = ModStr(r("vat_per"))      ' HSN code
+                        dgvoucher(22, j).Value = ModStr(r("itemname"))     ' product
                     Next
-                    '  dgvoucher.Rows.RemoveAt(j)
 
-                    narrstr = GMod.ds.Tables("get_narration").Rows(0)("narration").ToString().Split("#")
-                    txtnarration.Text = narrstr(2)
+                    ' product: category first (it fills the product list), then the product of the first line
+                    Dim prd As String = ModStr(pr("itemname"))
+                    If prd <> "" Then
+                        GMod.DataSetRet("select top 1 CAT from ItemMasterOther where prdtype = 1 and itemname = '" & prd.Replace("'", "''") & "'", "modprdcat")
+                        If GMod.ds.Tables("modprdcat").Rows.Count > 0 Then
+                            PickCombo(cmbPrdType, ModStr(GMod.ds.Tables("modprdcat").Rows(0)(0)))
+                        End If
+                        PickCombo(cmbPrduct, prd)
+                    End If
+                    PickCombo(cmbWiOs, ModStr(pr("vatcst_code")))
 
-                    txtFreight.Text = GMod.ds.Tables("pur_modify").Rows(0)("fr_amt")
-                    txtFreight_Leave(sender, e)
-                    cmbfercode.Text = GMod.ds.Tables("pur_modify").Rows(0)("fr_code")
+                    ' narration, vehicle no. and stock no. (all kept inside the voucher narration)
+                    Dim fullNarr As String = PurchaseNarration.Read(voutype.Text, lblvouno.Text)
+                    txtnarration.Text = PurchaseNarration.AfterFirstHash(fullNarr)
+                    TxtVehNo.Text = TextBetween(fullNarr, "Veh.no-", New String() {" Inw. No.-", "Inw. No.-", "#"})
+                    TxtStockNo.Text = TextBetween(fullNarr, "Stock No-", New String() {"#"})
+
+                    ' broker, poly / jute bags, form 49 date, freight head
+                    PickCombo(cmbBrokerCode, ModStr(pr("Broker_Code")))
+                    txtPoly.Text = ModStr(pr("poly"))
+                    txtJute.Text = ModStr(pr("jute"))
+                    Try
+                        If ModStr(pr("form49issue")) <> "" Then dtpf49issuedate.Text = ModStr(pr("form49issue"))
+                    Catch
+                    End Try
+                    cmbfercode.Text = ModStr(pr("fr_code"))
+                    cmbferhead.Text = ModStr(pr("fr_head"))
+
+                    ' fr_amt holds the TCS amount (freight is not saved by this form), so freight stays 0
+                    chgFlag = False
+                    txtFreight.Text = "0"
+                    gridtotal()
+                    If OtherCheck = 0.0 Then
+                        txtTotal.Text = (-Val(txtFreight.Text) + gst + igst + totgridamount).ToString()
+                    Else
+                        txtTotal.Text = (Val(txtFreight.Text) + gst + igst + totgridamount).ToString()
+                    End If
+
+                    ' ---- TDS ----
+                    Dim tdsAmt As Double = Val(ModStr(pr("varcst_amt")))
+                    GMod.DataSetRet("select * from TdsEntry where vou_type = '" & voutype.Text & "' and vou_no = '" & lblvouno.Text & "' and cmp_id = '" & GMod.Cmpid & "' and session = '" & GMod.Session & "' and isnull(taxtype,'') <> '1'", "modtds")
+                    If GMod.ds.Tables("modtds").Rows.Count > 0 Then
+                        Dim t As DataRow = GMod.ds.Tables("modtds").Rows(0)
+                        PickMasterRow(cmbtdsType, "tdm", "TdsType", ModStr(t("TdsType")), ModStr(t("Per")))
+                        tdspidamt.Text = ModStr(t("Paidamt"))
+                        If tdsAmt = 0 Then tdsAmt = Val(ModStr(t("TdsAmt")))
+                    Else
+                        tdspidamt.Text = "0"
+                    End If
+                    txtTdsAmt1.Text = tdsAmt.ToString()     ' after Paidamt: keep the saved amount, not a recalculated one
+                    If tdsAmt > 0 Then
+                        ' the TDS account actually used on the voucher (Cr line that is not the party)
+                        Dim tdsAcc As String = VoucherAccount("cramt", tdsAmt, cmbacheadcode.Text)
+                        If tdsAcc <> "" AndAlso tdsAcc <> cmbTdsCode.Text Then
+                            LoadAccount(tdsAcc, "aclist2", cmbTdsCode, cmbTdsHead, CmbTdsGroup, cmbTdsSubGroup)
+                        End If
+                    End If
+
+                    ' ---- TCS ----
+                    Dim tcsAmt As Double = Val(ModStr(pr("fr_amt")))
+                    GMod.DataSetRet("select * from TdsEntry where vou_type = '" & voutype.Text & "' and vou_no = '" & lblvouno.Text & "' and cmp_id = '" & GMod.Cmpid & "' and session = '" & GMod.Session & "' and isnull(taxtype,'') = '1'", "modtcs")
+                    If GMod.ds.Tables("modtcs").Rows.Count > 0 Then
+                        Dim t As DataRow = GMod.ds.Tables("modtcs").Rows(0)
+                        PickMasterRow(cmbTCSType, "tcsmaster", "TcsType", ModStr(t("TdsType")), ModStr(t("Per")))
+                        If tcsAmt = 0 Then tcsAmt = Val(ModStr(t("TdsAmt")))
+                    End If
+                    txtTcsAmount.Text = tcsAmt.ToString()   ' also refreshes the grand total
+                    If tcsAmt > 0 Then
+                        Dim tcsAcc As String = VoucherAccount("dramt", tcsAmt, cmbacheadcode.Text, "1")
+                        If tcsAcc <> "" AndAlso tcsAcc <> cmbTcsCode.Text Then
+                            LoadAccount(tcsAcc, "tcsaclist2", cmbTcsCode, cmbTcsHead, CmbTcsGroup, cmbTcsSubGroup)
+                        End If
+                    End If
+                    txtGrandTotal.Text = (Val(txtTcsAmount.Text) + Val(txtTotal.Text)).ToString()
 
 
                 End If
@@ -1555,6 +1630,7 @@ Public Class frmPurchasePoultrty_NewGstWithTds
             Else
                 If MessageBox.Show("Do U want to Modify", "Confirmation", MessageBoxButtons.YesNo) = Windows.Forms.DialogResult.Yes Then
                     btnsave_Click(sender, e)
+                    ResetVouDateRange()
                     btn_modify.Text = "&Modify"
                     btnsave.Enabled = True
                     voutype.Enabled = True
@@ -2199,7 +2275,7 @@ Public Class frmPurchasePoultrty_NewGstWithTds
     End Sub
 
     Private Sub cmbacheadcodetds_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cmbacheadcodetds.SelectedIndexChanged
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and account_code='" & cmbacheadcodetds.Text & "'"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and account_code='" & cmbacheadcodetds.Text & "'"
         GMod.DataSetRet(sql, "aclist2")
         cmbTdsCode.DataSource = GMod.ds.Tables("aclist2")
         cmbTdsCode.DisplayMember = "account_code"
@@ -2229,7 +2305,7 @@ Public Class frmPurchasePoultrty_NewGstWithTds
 
 
     Private Sub cmbacheadcodeTCS_SelectedIndexChanged(sender As Object, e As EventArgs) Handles cmbacheadcodeTCS.SelectedIndexChanged
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and account_code='" & cmbacheadcodeTCS.Text & "'"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and account_code='" & cmbacheadcodeTCS.Text & "'"
         GMod.DataSetRet(sql, "tcsaclist2")
         cmbTcsCode.DataSource = GMod.ds.Tables("tcsaclist2")
         cmbTcsCode.DisplayMember = "account_code"
@@ -2245,4 +2321,99 @@ Public Class frmPurchasePoultrty_NewGstWithTds
         txtGrandTotal.Text = Val(txtTcsAmount.Text) + Val(txtTotal.Text)
     End Sub
 
+
+    ' ===== helpers used by Modify to bring back saved values =====
+    Private Shared Function ModStr(ByVal o As Object) As String
+        If o Is Nothing OrElse Convert.IsDBNull(o) Then Return ""
+        Return Convert.ToString(o).Trim()
+    End Function
+
+    ''' <summary>Selects the item whose text is value (works for drop-down lists and bound lists).</summary>
+    Private Sub PickCombo(ByVal cmb As ComboBox, ByVal value As String)
+        If value Is Nothing Then Exit Sub
+        value = value.Trim()
+        If value = "" Then Exit Sub
+        Dim k As Integer = cmb.FindStringExact(value)
+        If k >= 0 Then
+            cmb.SelectedIndex = k
+        ElseIf cmb.DropDownStyle <> ComboBoxStyle.DropDownList Then
+            cmb.Text = value
+        End If
+    End Sub
+
+    ''' <summary>Moves a master-bound combo (TdsMater / TCSMaster) to the row with this type and per.</summary>
+    Private Sub PickMasterRow(ByVal cmb As ComboBox, ByVal table As String, ByVal typeCol As String, ByVal typeVal As String, ByVal perVal As String)
+        If Not GMod.ds.Tables.Contains(table) Then Exit Sub
+        Dim tb As DataTable = GMod.ds.Tables(table)
+        Dim firstType As Integer = -1
+        For n As Integer = 0 To tb.Rows.Count - 1
+            If String.Equals(ModStr(tb.Rows(n)(typeCol)), typeVal, StringComparison.OrdinalIgnoreCase) Then
+                If firstType < 0 Then firstType = n
+                If Val(ModStr(tb.Rows(n)("Per"))) = Val(perVal) Then firstType = n : Exit For
+            End If
+        Next
+        If firstType >= 0 AndAlso firstType < cmb.Items.Count Then cmb.SelectedIndex = firstType
+    End Sub
+
+    ''' <summary>Account code of the voucher line (not the party) carrying this amount on the given side.</summary>
+    Private Function VoucherAccount(ByVal side As String, ByVal amt As Double, ByVal partyCode As String, Optional ByVal entryId As String = "") As String
+        Dim q As String = "select top 1 Acc_head_code from " & GMod.VENTRY & " where vou_no = '" & lblvouno.Text & "' and vou_type = '" & voutype.Text & "'" &
+                          " and cmp_id = '" & GMod.Cmpid & "' and Acc_head_code <> '" & partyCode.Replace("'", "''") & "'" &
+                          " and cast(" & side & " as decimal(18,2)) = " & amt.ToString(System.Globalization.CultureInfo.InvariantCulture)
+        If entryId <> "" Then q &= " and Entry_id = '" & entryId & "'"
+        GMod.DataSetRet(q, "modacc")
+        If GMod.ds.Tables("modacc").Rows.Count = 0 Then Return ""
+        Return ModStr(GMod.ds.Tables("modacc").Rows(0)(0))
+    End Function
+
+    ''' <summary>Fills a code / head / group / sub-group set of combos with one account (as the TDS / TCS pickers do).</summary>
+    Private Sub LoadAccount(ByVal accCode As String, ByVal table As String, ByVal cmbCode As ComboBox, ByVal cmbHead As ComboBox, ByVal cmbGroup As ComboBox, ByVal cmbSub As ComboBox)
+        GMod.DataSetRet(" select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and account_code='" & accCode.Replace("'", "''") & "'", table)
+        If GMod.ds.Tables(table).Rows.Count = 0 Then Exit Sub
+        cmbCode.DataSource = GMod.ds.Tables(table)
+        cmbCode.DisplayMember = "account_code"
+        cmbHead.DataSource = GMod.ds.Tables(table)
+        cmbHead.DisplayMember = "account_head_name"
+        cmbGroup.DataSource = GMod.ds.Tables(table)
+        cmbGroup.DisplayMember = "group_name"
+        cmbSub.DataSource = GMod.ds.Tables(table)
+        cmbSub.DisplayMember = "sub_group_name"
+    End Sub
+
+    ''' <summary>Text after startMarker up to the first of the end markers ("" when not there).</summary>
+    Private Shared Function TextBetween(ByVal full As String, ByVal startMarker As String, ByVal endMarkers As String()) As String
+        If String.IsNullOrEmpty(full) Then Return ""
+        Dim a As Integer = full.IndexOf(startMarker, StringComparison.OrdinalIgnoreCase)
+        If a < 0 Then Return ""
+        Dim rest As String = full.Substring(a + startMarker.Length)
+        Dim cut As Integer = rest.Length
+        For Each m As String In endMarkers
+            Dim k As Integer = rest.IndexOf(m, StringComparison.OrdinalIgnoreCase)
+            If k >= 0 AndAlso k < cut Then cut = k
+        Next
+        Return rest.Substring(0, cut).Trim()
+    End Function
+
+    ''' <summary>Shows the saved voucher date; the allowed range is widened to that date so Update keeps it.</summary>
+    Private Sub SetVouDate(ByVal o As Object)
+        If o Is Nothing OrElse Convert.IsDBNull(o) Then Exit Sub
+        Dim d As Date
+        If TypeOf o Is Date Then
+            d = CDate(o)
+        ElseIf Not Date.TryParse(Convert.ToString(o), d) Then
+            Exit Sub
+        End If
+        d = d.Date
+        If d < dtVdate.MinDate Then dtVdate.MinDate = d
+        If d > dtVdate.MaxDate Then dtVdate.MaxDate = d
+        dtVdate.Value = d
+    End Sub
+
+    Private Sub ResetVouDateRange()
+        Try
+            dtVdate.MaxDate = GMod.SessionCurrentDate
+            dtVdate.MinDate = CDate(GMod.SessionCurrentDate).AddDays(-Val(GMod.nofd))
+        Catch
+        End Try
+    End Sub
 End Class

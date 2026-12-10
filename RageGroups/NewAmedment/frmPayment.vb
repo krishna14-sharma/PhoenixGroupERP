@@ -73,7 +73,20 @@ Public Class frmPayment
         cmbvoutype.DataSource = GMod.ds.Tables("CRVT")
         cmbvoutype.DisplayMember = "vtype"
 
-        ' PERF: the account list is loaded once the Area list is bound (see the end of Load)
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(account_code,2) in ('**','" & cmbAreaCode.Text & "')"
+        GMod.DataSetRet(sql, "aclist1")
+
+        cmbcode.DataSource = GMod.ds.Tables("aclist1")
+        cmbcode.DisplayMember = "account_code"
+        cmbAcHead.DataSource = GMod.ds.Tables("aclist1")
+
+        cmbAcHead.DisplayMember = "account_head_name"
+
+        ComboBox1.DataSource = GMod.ds.Tables("aclist1")
+        ComboBox1.DisplayMember = "group_name"
+
+        ComboBox2.DataSource = GMod.ds.Tables("aclist1")
+        ComboBox2.DisplayMember = "sub_group_name"
 
         cmbAcHead.Focus()
         Label1.Text = cmbvoutype.Text
@@ -102,25 +115,6 @@ Public Class frmPayment
 
         cmbAreaName.DataSource = GMod.ds.Tables("Area")
         cmbAreaName.DisplayMember = "Areaname"
-        ' PERF: binding the Area list above already loaded the account list for the first area.
-        ' Only if there is no area at all, load it the way the screen used to (area-less list).
-        If cmbcode.DataSource Is Nothing Then
-            sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(account_code,2) in ('**','" & cmbAreaCode.Text & "')"
-            GMod.DataSetRet(sql, "aclist1")
-
-            cmbcode.DataSource = GMod.ds.Tables("aclist1")
-            cmbcode.DisplayMember = "account_code"
-            cmbAcHead.DataSource = GMod.ds.Tables("aclist1")
-
-            cmbAcHead.DisplayMember = "account_head_name"
-
-            ComboBox1.DataSource = GMod.ds.Tables("aclist1")
-            ComboBox1.DisplayMember = "group_name"
-
-            ComboBox2.DataSource = GMod.ds.Tables("aclist1")
-            ComboBox2.DisplayMember = "sub_group_name"
-        End If
-
     End Sub
 
     Private Sub dgPayment_CellContentClick(ByVal sender As System.Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles dgPayment.CellContentClick
@@ -249,10 +243,23 @@ Public Class frmPayment
             Dim trans As SqlTransaction
             trans = GMod.SqlConn.BeginTransaction
             If btnSave.Enabled = True Then
-                nxtvno()
+                ' next voucher number inside the save transaction (never blank, never the same for two users)
+                Try
+                    txtvou_no.Text = VoucherNumber.NextVouNo(GMod.SqlConn, trans, cmbvoutype.Text, GMod.VENTRY)
+                Catch ex As Exception
+                    trans.Rollback()
+                    MsgBox("Could not get the next voucher number. Nothing was saved." & vbCrLf & ex.Message, MsgBoxStyle.Critical)
+                    Exit Sub
+                End Try
             Else
                 Dim cmdel As New SqlCommand("delete from " & GMod.VENTRY & " where vou_type='" & cmbvoutype.Text & "' and vou_no= '" & txtvou_no.Text & "'", GMod.SqlConn, trans)
                 cmdel.ExecuteNonQuery()
+            End If
+            ' never save a voucher without a number
+            If txtvou_no.Text.Trim() = "" Then
+                trans.Rollback()
+                MsgBox("Voucher number is blank. Nothing was saved.", MsgBoxStyle.Critical)
+                Exit Sub
             End If
 
             If btnSave.Enabled = False Then
@@ -788,7 +795,7 @@ Public Class frmPayment
     End Sub
 
     Private Sub cmbAreaCode_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmbAreaCode.SelectedIndexChanged
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(account_code,2) in ('**','" & cmbAreaCode.Text & "')"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(account_code,2) in ('**','" & cmbAreaCode.Text & "')"
         GMod.DataSetRet(sql, "aclist1")
 
         cmbcode.DataSource = GMod.ds.Tables("aclist1")

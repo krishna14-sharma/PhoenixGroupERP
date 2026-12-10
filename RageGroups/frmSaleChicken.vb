@@ -24,15 +24,9 @@ Public Class frmSaleChicken
 
     End Sub
     Sub nxtvno()
-        Dim sql As String
-        Try
-            sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type='" & cmbvtype.Text & "'"
-            GMod.DataSetRet(sql, "vno8")
-            txtVoucherNo.Text = ds.Tables("vno8").Rows(0)(0)
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        txtVoucherNo.Text = VoucherNumber.NextForForm(cmbvtype.Text)
     End Sub
     Public Sub fillArea()
         Dim sqlarea As String
@@ -182,6 +176,14 @@ Public Class frmSaleChicken
         Dim sqltrans As SqlTransaction
         Dim narration, narrcust, narrinv As String
         sqltrans = GMod.SqlConn.BeginTransaction
+        ' new voucher: take the next number inside the save (never blank, never the same for two users);
+        ' a number typed by hand (lock unticked) is kept
+        If btnSave.Enabled = True AndAlso chklock.Checked Then nxtvno()
+        If txtVoucherNo.Text.Trim() = "" Then
+            sqltrans.Rollback()
+            MsgBox("Voucher number is blank. Nothing was saved.", MsgBoxStyle.Critical)
+            Exit Sub
+        End If
 
         sqlsave = "delete from " & GMod.VENTRY & " where vou_no='" & txtVoucherNo.Text & "' and vou_type='" & cmbvtype.Text & "'"
         Dim cmd12 As New SqlCommand(sqlsave, GMod.SqlConn, sqltrans)

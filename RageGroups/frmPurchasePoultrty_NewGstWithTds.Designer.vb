@@ -902,6 +902,7 @@ Partial Class frmPurchasePoultrty_NewGstWithTds
         Me.cmbBrokerName.BackColor = System.Drawing.Color.White
         Me.cmbBrokerName.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.cmbBrokerName.FormattingEnabled = True
+        Me.cmbBrokerName.Items.AddRange(New Object() {"-"})
         Me.cmbBrokerName.Location = New System.Drawing.Point(129, 530)
         Me.cmbBrokerName.Name = "cmbBrokerName"
         Me.cmbBrokerName.Size = New System.Drawing.Size(371, 24)

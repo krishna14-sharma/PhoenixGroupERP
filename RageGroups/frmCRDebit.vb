@@ -91,18 +91,13 @@ Public Class frmCRDebit
 
     End Sub
     Sub nxtvno()
-        Dim sql As String
-        Try
-            sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type='" & cmbvtype.Text & "'"
-            GMod.DataSetRet(sql, "vno10")
-            lblvouno.Text = ds.Tables("vno10").Rows(0)(0)
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        lblvouno.Text = VoucherNumber.NextForForm(cmbvtype.Text)
     End Sub
     Sub fillacclist()
         Dim Sqlacc As String
-        Sqlacc = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where group_name like '%COLL%' and left(account_code,2)='" & cmbAreaCode.Text & "'"
+        Sqlacc = " select * from " & GMod.ACC_HEAD & " where group_name like '%COLL%' and left(account_code,2)='" & cmbAreaCode.Text & "'"
         GMod.DataSetRet(Sqlacc, "aclist1")
         cmbacheadcode.DataSource = GMod.ds.Tables("aclist1")
         cmbacheadcode.DisplayMember = "account_code"
@@ -181,6 +176,10 @@ Public Class frmCRDebit
             vardr = Val(lblamount.Text)
             varcr = 0
             nxtvno()
+            If lblvouno.Text.Trim() = "" Then
+                MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+                Exit Sub
+            End If
             sqlsavecr = "insert into " & GMod.VENTRY & " (Cmp_id, Uname, Entry_id, Vou_no, Vou_type, Vou_date,"
             sqlsavecr += "acc_head_code,Acc_head, cramt, dramt,Pay_mode, Cheque_no, Narration, Group_name, Sub_group_name"
             sqlsavecr += ") values( "

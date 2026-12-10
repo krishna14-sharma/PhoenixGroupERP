@@ -1716,4 +1716,9 @@ Public Class frmMDI
         t1.ShowDialog()
 
     End Sub
+
+    Private Sub ToolStripMenuItem43_Click(sender As Object, e As EventArgs) Handles ToolStripMenuItem43.Click
+        Dim t1 As New frmVentryExport
+        t1.ShowDialog()
+    End Sub
 End Class

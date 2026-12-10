@@ -352,7 +352,14 @@ Public Class frmPaymentandChqprint
             trans = GMod.SqlConn.BeginTransaction
 
             If btnSave.Enabled = True Then
-                nxtvno()
+                ' next voucher number inside the save transaction (never blank, never the same for two users)
+                Try
+                    txtvou_no.Text = VoucherNumber.NextVouNo(GMod.SqlConn, trans, cmbvoutype.Text, GMod.Session, GMod.Cmpid, GMod.VENTRY)
+                Catch ex As Exception
+                    trans.Rollback()
+                    MsgBox("Could not get the next voucher number. Nothing was saved." & vbCrLf & ex.Message, MsgBoxStyle.Critical)
+                    Exit Sub
+                End Try
             Else
                 Dim cmdel As New SqlCommand("delete from dummy_VENTRY where vou_type='" & cmbvoutype.Text & "' and vou_no= '" & txtvou_no.Text & "' and session='" & GMod.Session & "' and cmp_id='" & GMod.Cmpid & "' and Posted='N'", GMod.SqlConn, trans)
                 cmdel.ExecuteNonQuery()
@@ -367,7 +374,11 @@ Public Class frmPaymentandChqprint
                 Dim cmdel3 As New SqlCommand("delete from TdsEntry where vou_type='" & cmbvoutype.Text & "' and vou_no= '" & txtvou_no.Text & "' and session='" & GMod.Session & "' and cmp_id='" & GMod.Cmpid & "'", GMod.SqlConn, trans)
                 cmdel3.ExecuteNonQuery()
 
-
+            End If
+            If txtvou_no.Text.Trim() = "" Then
+                trans.Rollback()
+                MsgBox("Voucher number is blank. Nothing was saved.", MsgBoxStyle.Critical)
+                Exit Sub
             End If
 
             If btnSave.Enabled = False Then

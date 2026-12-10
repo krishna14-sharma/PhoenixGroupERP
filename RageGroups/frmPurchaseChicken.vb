@@ -2,12 +2,7 @@ Imports System.Data.SqlClient
 Public Class frmPurchaseChicken
 
     Private Sub frmPurchaseChicken_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
-        _loading = True
-        Try
-            fillArea()
-        Finally
-            _loading = False
-        End Try
+        fillArea()
         nxtvno()
        
         'Filling item list
@@ -26,15 +21,9 @@ Public Class frmPurchaseChicken
         cmbvtype.SelectedIndex = 0
     End Sub
     Sub nxtvno()
-        Dim sql As String
-        Try
-            sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type='" & cmbvtype.Text & "'"
-            GMod.DataSetRet(sql, "vno8")
-            txtVoucherNo.Text = ds.Tables("vno8").Rows(0)(0)
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        txtVoucherNo.Text = VoucherNumber.NextForForm(cmbvtype.Text)
     End Sub
     Public Sub fillArea()
         Dim sqlarea As String
@@ -163,6 +152,14 @@ Public Class frmPurchaseChicken
         Dim sqltrans As SqlTransaction
         Dim narration, narrcust, narrinv As String
         sqltrans = GMod.SqlConn.BeginTransaction
+        ' new voucher: take the next number inside the save (never blank, never the same for two users);
+        ' a number typed by hand (lock unticked) is kept
+        If btnSave.Enabled = True AndAlso chklock.Checked Then nxtvno()
+        If txtVoucherNo.Text.Trim() = "" Then
+            sqltrans.Rollback()
+            MsgBox("Voucher number is blank. Nothing was saved.", MsgBoxStyle.Critical)
+            Exit Sub
+        End If
 
         narration = "BILL NO " & txtInvnoNo.Text & " DT." & dtInvVate.Text & " DM NO " & lblbatchno.Text & " "
         Try
@@ -508,7 +505,7 @@ Public Class frmPurchaseChicken
         ComboBox1.DisplayMember = "group_name"
 
         Dim sqlsale As String
-        sqlsale = "select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where group_name like '%PURCHASE%'"
+        sqlsale = "select * from " & GMod.ACC_HEAD & " where group_name like '%PURCHASE%'"
         GMod.DataSetRet(sqlsale, "A2")
         cmbPurofhead.DataSource = GMod.ds.Tables("A2")
         cmbPurofhead.DisplayMember = "account_head_name"
@@ -519,7 +516,7 @@ Public Class frmPurchaseChicken
         ComboBox2.DisplayMember = "group_name"
 
         Dim sqlcomm As String
-        sqlcomm = "select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where group_name like '%SALE%' "
+        sqlcomm = "select * from " & GMod.ACC_HEAD & " where group_name like '%SALE%' "
         GMod.DataSetRet(sqlcomm, "A3")
         cmbcommhead.DataSource = GMod.ds.Tables("A3")
         cmbcommhead.DisplayMember = "account_head_name"
@@ -531,7 +528,7 @@ Public Class frmPurchaseChicken
 
 
         Dim sqlfer As String
-        sqlfer = "select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where group_name in('FRIEGHT','EXPENSES','FREIGHT')"
+        sqlfer = "select * from " & GMod.ACC_HEAD & " where group_name in('FRIEGHT','EXPENSES','FREIGHT')"
         GMod.DataSetRet(sqlfer, "A4")
         cmbferhead.DataSource = GMod.ds.Tables("A4")
         cmbferhead.DisplayMember = "account_head_name"
@@ -569,15 +566,12 @@ Public Class frmPurchaseChicken
 
     End Sub
 
-    ' True while Load fills the Area list: binding it fired this handler, and Load reloads the same list right after
-    Private _loading As Boolean = False
     Private Sub cmbAreaCode_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmbAreaCode.SelectedIndexChanged
-        If _loading Then Exit Sub
         If btnSave.Enabled = True Then
             heads()
         Else
             Dim sqlcomm As String
-            sqlcomm = "select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where group_name like '%COMM%'  and left(account_code,2) in ('" & cmbAreaCode.Text & "')"
+            sqlcomm = "select * from " & GMod.ACC_HEAD & " where group_name like '%COMM%'  and left(account_code,2) in ('" & cmbAreaCode.Text & "')"
             GMod.DataSetRet(sqlcomm, "A3")
             cmbcommhead.DataSource = GMod.ds.Tables("A3")
             cmbcommhead.DisplayMember = "account_head_name"

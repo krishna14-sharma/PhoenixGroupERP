@@ -32,7 +32,7 @@ Public Class frmVentry
             Label7.Visible = False 'disabling for showing sum
             lblcrsum.Visible = False
 
-            sql = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and  group_name in (" _
+            sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and  group_name in (" _
                    & " select Group_name from Groups where effectsin like '%PAYMENT%' " _
                    & " or effectsin like '%All%' and cmp_id='" & GMod.Cmpid & "' ) "
             GMod.DataSetRet(sql, "aclist1")
@@ -42,7 +42,7 @@ Public Class frmVentry
             Me.drcr.Items.Add("Cr") 'for data grid 
             Label6.Visible = False 'disabling for showing sum
             lbldrsum.Visible = False
-            sql = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and  group_name in (" _
+            sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and  group_name in (" _
                               & " select Group_name from Groups where effectsin like '%RECEIPT%' " _
                               & " or effectsin like '%All%' and cmp_id='" & GMod.Cmpid & "' )"
             GMod.DataSetRet(sql, "aclist1")
@@ -50,7 +50,7 @@ Public Class frmVentry
             lblDrCr.Text = "-"
             Me.drcr.Items.Add("Dr") 'for data grid 
             Me.drcr.Items.Add("Cr") 'for data grid 
-            sql = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(sql, "aclist1")
         End If
         cmbacheadcode.DataSource = GMod.ds.Tables("aclist1")
@@ -77,7 +77,7 @@ Public Class frmVentry
         Else
             dtvdate.Focus()
         End If
-       
+
     End Sub
     Public Sub SetLastVouDate()
         Dim sql As String
@@ -102,43 +102,9 @@ Public Class frmVentry
         GMod.ds.Tables("LastVouDate").Clear()
     End Sub
     Sub nxtvno()
-        Try
-            Dim sql As String
-            Dim j As Integer
-            Dim lastid As String = ""
-            'If lblvouseq.Text = "1" Then
-            '    sql = "SELECT vou_no FROM " & GMod.VENTRY & " where vou_type='" & cmbvtype.Text & "' and  day(vou_date)=" & dtvdate.Value.Day & " and month(vou_date)=" & dtvdate.Value.Month & " and year(vou_date)=" & dtvdate.Value.Year
-            '    GMod.DataSetRet(sql, "vno")
-            '    If ds.Tables("vno").Rows.Count > 0 Then
-            '        For j = 0 To ds.Tables("vno").Rows.Count - 1
-            '            lastid = ds.Tables("vno").Rows(j)("vou_no")
-            '        Next
-            '        lastid = Val(lastid) + 1
-            '    Else
-            '        lastid = dtvdate.Value.Year.ToString()
-            '        If dtvdate.Value.Month.ToString().Length = 1 Then
-            '            lastid = lastid & "0" & dtvdate.Value.Month.ToString()
-            '        Else
-            '            lastid = lastid & dtvdate.Value.Month.ToString()
-            '        End If
-            '        If dtvdate.Value.Day.ToString() = 1 Then
-            '            lastid = lastid & "0" & dtvdate.Value.Day.ToString()
-            '        Else
-            '            lastid = lastid & dtvdate.Value.Day.ToString()
-            '        End If
-            '        lastid = lastid & Format(1, "0000")
-            '    End If
-            '    lblvouno.Text = lastid
-            'End If
-            'If lblvouseq.Text = "0" Then
-            sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type='" & cmbvtype.Text & "'"
-            GMod.DataSetRet(sql, "vno_seq")
-            lblvouno.Text = ds.Tables("vno_seq").Rows(0)(0)
-            ' End If
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        lblvouno.Text = VoucherNumber.NextForForm(cmbvtype.Text)
     End Sub
     Dim ach As New frmacheadlist
 
@@ -264,6 +230,11 @@ Public Class frmVentry
         c = 0
         'Genetate Voucher No at save time 
         nxtvno()
+        If lblvouno.Text.Trim() = "" Then
+            sqltrans.Rollback()
+            MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+            Exit Function
+        End If
         Try
             Dim sqlsave As String = ""
             For i = 0 To dgvoucher.Rows.Count - 1
@@ -356,6 +327,11 @@ Public Class frmVentry
         sqltrans = GMod.SqlConn.BeginTransaction
         'Genetate Voucher No at save time 
         nxtvno()
+        If lblvouno.Text.Trim() = "" Then
+            sqltrans.Rollback()
+            MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+            Exit Function
+        End If
         Try
             'delete existing voucher
             'sqldel = "delete from " & GMod.VENTRY & " where vou_no='" & lblvouno.Text & "' and vou_type='" & cmbvtype.Text & "'"

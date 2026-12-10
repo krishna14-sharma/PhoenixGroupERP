@@ -66,12 +66,7 @@ Public Class frmSaleOther
 
         cmbVoucherType.SelectedIndex = 0
         Dim sqlitem As String
-        _loading = True
-        Try
-            fillArea()
-        Finally
-            _loading = False
-        End Try
+        fillArea()
 
         'filling production unit 
         GMod.DataSetRet("select prdunit from prdunit where cmp_id='" & GMod.Cmpid & "'", "prdunit")
@@ -125,18 +120,9 @@ Public Class frmSaleOther
     End Sub
 
     Sub nxtvno()
-        Dim sql As String
-        Try
-            sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type='" & cmbVoucherType.Text & "'"
-            GMod.DataSetRet(sql, "vno8")
-            txtVoucherNo.Text = ds.Tables("vno8").Rows(0)(0)
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-
-        If txtVoucherNo.Text = "" Then
-            Exit Sub
-        End If
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        txtVoucherNo.Text = VoucherNumber.NextForForm(cmbVoucherType.Text)
     End Sub
     Public Sub fillArea()
         Dim sqlarea As String
@@ -289,6 +275,11 @@ Public Class frmSaleOther
                         cmddel.ExecuteNonQuery()
                     Else
                         nxtvno()
+                        If txtVoucherNo.Text.Trim() = "" Then
+                            sqltrans.Rollback()
+                            MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+                            Exit Sub
+                        End If
                     End If
 
                     narrinv = "DM No." & txtDmNo.Text & " DT." & dtInvVate.Text & " , INV NO " & txtVoucherNo.Text & " DT." & dtInvVate.Text & " "
@@ -671,6 +662,11 @@ Public Class frmSaleOther
                     cmddel.ExecuteNonQuery()
                 Else
                     nxtvno()
+                    If txtVoucherNo.Text.Trim() = "" Then
+                        sqltrans.Rollback()
+                        MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+                        Exit Sub
+                    End If
                 End If
                 Dim framt As Double
                 narrinv = "DM No." & txtDmNo.Text & ", INV NO " & txtVoucherNo.Text & " DT." & dtInvVate.Value.ToShortDateString & " "
@@ -1379,10 +1375,7 @@ x1:
 
     End Sub
 
-    ' True while Load fills the Area list: binding it fired this handler, and Load reloads the same list right after
-    Private _loading As Boolean = False
     Private Sub cmbAreaCode_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmbAreaCode.SelectedIndexChanged
-        If _loading Then Exit Sub
         heads()
     End Sub
 
@@ -1409,7 +1402,7 @@ x1:
     Private Sub txtpacking_Leave(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtpacking.Leave
         If Val(txtpacking.Text) > 0 Then
             Dim Sqlvat As String
-            Sqlvat = " select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            Sqlvat = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(Sqlvat, "A3")
             cmbpackinghead.DataSource = GMod.ds.Tables("A3")
             cmbpackinghead.DisplayMember = "account_head_name"
@@ -1435,7 +1428,7 @@ x1:
     Private Sub txtinsurance_Leave(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtinsurance.Leave
         If Val(txtinsurance.Text) > 0 Then
             Dim Sqlvat As String
-            Sqlvat = " select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            Sqlvat = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(Sqlvat, "A4")
             cmbinsurancehead.DataSource = GMod.ds.Tables("A4")
             cmbinsurancehead.DisplayMember = "account_head_name"
@@ -1462,7 +1455,7 @@ x1:
     Private Sub txtother_Leave(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtcgstper.Leave
         If Val(txtcgstper.Text) > 0 Then
             Dim Sqlvat As String
-            Sqlvat = " select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            Sqlvat = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(Sqlvat, "A5")
             cmbother.DataSource = GMod.ds.Tables("A5")
             cmbother.DisplayMember = "account_head_name"
@@ -1525,7 +1518,7 @@ x1:
     Private Sub txtsgstper_Leave(sender As Object, e As EventArgs) Handles txtsgstper.Leave
         If Val(txtsgstper.Text) > 0 Then
             Dim Sqlvat As String
-            Sqlvat = " select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            Sqlvat = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(Sqlvat, "A10")
             cmbsgsthead.DataSource = GMod.ds.Tables("A10")
             cmbsgsthead.DisplayMember = "account_head_name"
@@ -1550,7 +1543,7 @@ x1:
     Private Sub txtigstper_Leave(sender As Object, e As EventArgs) Handles txtigstper.Leave
         If Val(txtigstper.Text) > 0 Then
             Dim Sqlvat As String
-            Sqlvat = " select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            Sqlvat = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(Sqlvat, "A11")
             cmbigsthead.DataSource = GMod.ds.Tables("A11")
             cmbigsthead.DisplayMember = "account_head_name"
@@ -1579,7 +1572,7 @@ x1:
     Private Sub txtgstperdr_TextChanged(sender As Object, e As EventArgs) Handles txtgstperdr.TextChanged
         If Val(txtgstperdr.Text) > 0 Then
             Dim Sqlvat As String
-            Sqlvat = " select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            Sqlvat = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(Sqlvat, "A50")
             cmbgstheaddr.DataSource = GMod.ds.Tables("A50")
             cmbgstheaddr.DisplayMember = "account_head_name"
@@ -1650,7 +1643,7 @@ x1:
     Private Sub txtFreightamt_Leave(sender As Object, e As EventArgs) Handles txtFreightamt.Leave
         If Val(txtFreightamt.Text) > 0 Then
             Dim Sqlvat As String
-            Sqlvat = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+            Sqlvat = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
             GMod.DataSetRet(Sqlvat, "fr_heads")
             cmbFreightac.DataSource = GMod.ds.Tables("fr_heads")
             cmbFreightac.DisplayMember = "account_head_name"

@@ -92,12 +92,7 @@ Public Class frmJournal
             cmbvoutype.DataSource = GMod.ds.Tables("CRVT")
             cmbvoutype.DisplayMember = "vtype"
         End If
-        _loading = True
-        Try
-            fillArea()
-        Finally
-            _loading = False
-        End Try
+        fillArea()
         fillheads()
         cmbAcHead.Focus()
 
@@ -116,7 +111,7 @@ Public Class frmJournal
 
     End Sub
     Sub fillheads()
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'  and group_name <> ''"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'  and group_name <> ''"
         GMod.DataSetRet(sql, "aclist1")
         cmbcode.DataSource = GMod.ds.Tables("aclist1")
         cmbcode.DisplayMember = "account_code"
@@ -315,24 +310,27 @@ Public Class frmJournal
             Dim trans As SqlTransaction
             trans = GMod.SqlConn.BeginTransaction
             If btnSave.Enabled = True Then
-
-
-                nxtvno()
-                'Cheching for Duplicate voucher in Connection Break.
-                GMod.DataSetRet("select * from " & GMod.VENTRY & " where vou_type= '" & cmbvoutype.Text & "' and vou_no='" & txtvou_no.Text & "'", "ckechVoucher")
-                If GMod.ds.Tables("ckechVoucher").Rows.Count > 0 Then
-                    MsgBox("Duplicate Voucher", MsgBoxStyle.Critical)
+                ' next voucher number inside the save transaction (never blank, never the same for two users)
+                Try
+                    txtvou_no.Text = VoucherNumber.NextVouNo(GMod.SqlConn, trans, cmbvoutype.Text, GMod.VENTRY)
+                Catch ex As Exception
+                    trans.Rollback()
+                    MsgBox("Could not get the next voucher number. Nothing was saved." & vbCrLf & ex.Message, MsgBoxStyle.Critical)
                     Exit Sub
-                End If
-
+                End Try
             Else
                 Dim cmdel As New SqlCommand("delete from " & GMod.VENTRY & " where vou_type='" & cmbvoutype.Text & "' and vou_no= '" & txtvou_no.Text & "'", GMod.SqlConn, trans)
                 cmdel.ExecuteNonQuery()
 
                 'sql = "delete from Sale_Receipt where vou_type='" & cmbvoutype.Text & "' and  vou_no='" & txtvou_no.Text & "' and cmp_id='" & GMod.Cmpid & "' and cmp_id='" & GMod.Cmpid & "'"
 
-                Dim cmddel1 As New SqlCommand(sql, GMod.SqlConn, trans)
-                cmddel1.ExecuteNonQuery()
+                ' (removed: it re-ran the last SQL of the form, because the delete above is commented out)
+            End If
+            ' never save a voucher without a number
+            If txtvou_no.Text.Trim() = "" Then
+                trans.Rollback()
+                MsgBox("Voucher number is blank. Nothing was saved.", MsgBoxStyle.Critical)
+                Exit Sub
             End If
             '------------------------------------------------------------------------
             Try
@@ -626,12 +624,9 @@ Public Class frmJournal
 
     End Sub
 
-    ' True while Load fills the Area list: binding it fired this handler, and Load reloads the same list right after
-    Private _loading As Boolean = False
     Private Sub cmbAreaCode_SelectedIndexChanged(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles cmbAreaCode.SelectedIndexChanged
-        If _loading Then Exit Sub
         'fillheads()
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(account_code,2) in ('" & cmbAreaCode.Text & "')"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(account_code,2) in ('" & cmbAreaCode.Text & "')"
         GMod.DataSetRet(sql, "aclist1")
 
         cmbcode.DataSource = GMod.ds.Tables("aclist1")
@@ -647,7 +642,7 @@ Public Class frmJournal
     End Sub
 
     Private Sub cmbgroup_Leave(ByVal sender As Object, ByVal e As System.EventArgs) Handles cmbgroup.Leave
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Area_code in ('**','" & cmbAreaCode.Text & "') and group_name ='" & cmbgroup.Text & "'"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and Area_code in ('**','" & cmbAreaCode.Text & "') and group_name ='" & cmbgroup.Text & "'"
         GMod.DataSetRet(sql, "aclist1")
 
         cmbcode.DataSource = GMod.ds.Tables("aclist1")
@@ -705,7 +700,7 @@ Public Class frmJournal
         End If
 
         cmbAreaName.BackColor = Color.White
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(account_code,2) in ('" & cmbAreaCode.Text & "')"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(account_code,2) in ('" & cmbAreaCode.Text & "')"
         GMod.DataSetRet(sql, "aclist1")
 
         cmbcode.DataSource = GMod.ds.Tables("aclist1")

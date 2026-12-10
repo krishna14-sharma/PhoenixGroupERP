@@ -104,19 +104,13 @@ Public Class frmDrNote
 
     End Sub
     Sub nxtvno()
-        Dim sql As String
-        Try
-            sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type like '%" & voutype.Text & "%'"
-            GMod.DataSetRet(sql, "vno8")
-            lblvouno.Text = ds.Tables("vno8").Rows(0)(0)
-        Catch ex As Exception
-            MsgBox(ex.Message)
-        End Try
-
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        lblvouno.Text = VoucherNumber.NextForForm(voutype.Text)
     End Sub
     Sub fillheads()
 
-        sql = " select account_code, account_head_name, group_name, sub_group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'" '  and left(area_code,2)='" & cmbAreaCode.Text & "'"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'" '  and left(area_code,2)='" & cmbAreaCode.Text & "'"
         GMod.DataSetRet(sql, "aclistDR")
         cmbacheadcode.DataSource = GMod.ds.Tables("aclistDR")
         cmbacheadcode.DisplayMember = "account_code"
@@ -134,7 +128,7 @@ Public Class frmDrNote
 
 
 
-        sql = " select account_code, account_head_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
+        sql = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "'"
         GMod.DataSetRet(sql, "tbliTEMListDR")
         cmbItemHead.DataSource = GMod.ds.Tables("tbliTEMListDR")
         cmbItemHead.DisplayMember = "account_head_name"
@@ -405,6 +399,11 @@ Public Class frmDrNote
                     cmddel.ExecuteNonQuery()
                 Else
                     nxtvno()
+                    If lblvouno.Text.Trim() = "" Then
+                        sqltrans.Rollback()
+                        MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+                        Exit Sub
+                    End If
                 End If
                 vat = Val(txtSGStamt.Text)
                 cst = Val(txtigstamt.Text)
@@ -706,7 +705,7 @@ Public Class frmDrNote
         'If cmbvathead.Items.Count = 0 Then
         If Val(txtSGStamt.Text) > 0 Then
             Dim Sqlvat As String
-            Sqlvat = " select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(area_code,2)='" & cmbAreaCode.Text & "'"
+            Sqlvat = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(area_code,2)='" & cmbAreaCode.Text & "'"
             GMod.DataSetRet(Sqlvat, "SGSTHEAD")
             cmbsgsthead.DataSource = GMod.ds.Tables("SGSTHEAD")
             cmbsgsthead.DisplayMember = "account_head_name"
@@ -1087,7 +1086,7 @@ Public Class frmDrNote
     Private Sub txtcstamt_Leave(ByVal sender As Object, ByVal e As System.EventArgs) Handles txtigstamt.Leave
         'If cmbcsthead.Items.Count = 0 Then
         If Val(txtigstamt.Text) > 0 Then
-            GMod.DataSetRet("select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & "  where cmp_id='" & GMod.Cmpid & "'", "igsthead")
+            GMod.DataSetRet("select * from " & GMod.ACC_HEAD & "  where cmp_id='" & GMod.Cmpid & "'", "igsthead")
             ' and left(area_code,2)='" & cmbAreaCode.Text & "'", "igsthead")
             cmbigsthead.DataSource = GMod.ds.Tables("igsthead")
             cmbigsthead.DisplayMember = "account_head_name"
@@ -1244,7 +1243,7 @@ Public Class frmDrNote
     Private Sub txtGstAmt_Leave(sender As Object, e As EventArgs) Handles txtGstAmt.Leave
         If Val(txtGstAmt.Text) > 0 Then
             Dim Sqlvat As String
-            Sqlvat = " select account_code, account_head_name, group_name from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(area_code,2)='" & cmbAreaCode.Text & "'"
+            Sqlvat = " select * from " & GMod.ACC_HEAD & " where cmp_id='" & GMod.Cmpid & "' and left(area_code,2)='" & cmbAreaCode.Text & "'"
             GMod.DataSetRet(Sqlvat, "GSTHEAD")
             cmbgsthead.DataSource = GMod.ds.Tables("GSTHEAD")
             cmbgsthead.DisplayMember = "account_head_name"

@@ -77,44 +77,9 @@ Public Class frmSeqVentry
     End Sub
 
     Sub nxtvno()
-        If btnsave.Enabled = True Then
-            Try
-                Dim sql As String
-                Dim j As Integer
-                Dim lastid As String = ""
-                'If lblvouseq.Text = "1" Then
-                '    sql = "SELECT vou_no FROM " & GMod.VENTRY & " where vou_type='" & cmbvtype.Text & "' and  day(vou_date)=" & dtvdate.Value.Day & " and month(vou_date)=" & dtvdate.Value.Month & " and year(vou_date)=" & dtvdate.Value.Year
-                '    GMod.DataSetRet(sql, "vno")
-                '    If ds.Tables("vno").Rows.Count > 0 Then
-                '        For j = 0 To ds.Tables("vno").Rows.Count - 1
-                '            lastid = ds.Tables("vno").Rows(j)("vou_no")
-                '        Next
-                '        lastid = Val(lastid) + 1
-                '    Else
-                '        lastid = dtvdate.Value.Year.ToString()
-                '        If dtvdate.Value.Month.ToString().Length = 1 Then
-                '            lastid = lastid & "0" & dtvdate.Value.Month.ToString()
-                '        Else
-                '            lastid = lastid & dtvdate.Value.Month.ToString()
-                '        End If
-                '        If dtvdate.Value.Day.ToString() = 1 Then
-                '            lastid = lastid & "0" & dtvdate.Value.Day.ToString()
-                '        Else
-                '            lastid = lastid & dtvdate.Value.Day.ToString()
-                '        End If
-                '        lastid = lastid & Format(1, "0000")
-                '    End If
-                '    lblvouno.Text = lastid
-                'End If
-                'If lblvouseq.Text = "0" Then
-                sql = "SELECT isnull(max(cast(vou_no as numeric(18,0))),0) + 1 FROM " & GMod.VENTRY & " where vou_type='" & cmbvtype.Text & "'"
-                GMod.DataSetRet(sql, "vno_seq")
-                lblvouno.Text = ds.Tables("vno_seq").Rows(0)(0)
-                ' End If
-            Catch ex As Exception
-                MsgBox(ex.Message)
-            End Try
-        End If
+        ' Next voucher number (VoucherNumber.vb): inside the save it is read in the save's own transaction with a
+        ' lock, so two users never get the same number; on any problem it is left BLANK and the save stops.
+        lblvouno.Text = VoucherNumber.NextForForm(cmbvtype.Text)
     End Sub
     Private Sub dgSeqvoucher_CellEndEdit(ByVal sender As System.Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles dgSeqvoucher.CellEndEdit
         Dim s, st, h() As String
@@ -254,6 +219,11 @@ Public Class frmSeqVentry
         d = -1
         c = 0
         nxtvno()
+        If lblvouno.Text.Trim() = "" Then
+            sqltrans.Rollback()
+            MsgBox("Voucher number could not be worked out. Nothing was saved.", MsgBoxStyle.Critical)
+            Exit Function
+        End If
         Try
             Dim sqlsave As String = ""
             'save voucher entry

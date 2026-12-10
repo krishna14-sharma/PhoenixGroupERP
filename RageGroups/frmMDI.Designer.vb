@@ -180,6 +180,7 @@ Partial Class frmMDI
         Me.ToolStripMenuItem29 = New System.Windows.Forms.ToolStripMenuItem()
         Me.LedgerToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem39 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem42 = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem41 = New System.Windows.Forms.ToolStripMenuItem()
         Me.TrialToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripMenuItem36 = New System.Windows.Forms.ToolStripMenuItem()
@@ -291,7 +292,7 @@ Partial Class frmMDI
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.PictureBox3 = New System.Windows.Forms.PictureBox()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.ToolStripMenuItem42 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem43 = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuStripRagaGroup.SuspendLayout()
         Me.StatusStrip1.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -1279,6 +1280,12 @@ Partial Class frmMDI
         Me.ToolStripMenuItem39.Size = New System.Drawing.Size(342, 22)
         Me.ToolStripMenuItem39.Text = "Ledger With Tax Filter"
         '
+        'ToolStripMenuItem42
+        '
+        Me.ToolStripMenuItem42.Name = "ToolStripMenuItem42"
+        Me.ToolStripMenuItem42.Size = New System.Drawing.Size(342, 22)
+        Me.ToolStripMenuItem42.Text = "Ledger New"
+        '
         'ToolStripMenuItem41
         '
         Me.ToolStripMenuItem41.Name = "ToolStripMenuItem41"
@@ -1590,7 +1597,7 @@ Partial Class frmMDI
         '
         'ToolsToolStripMenuItem
         '
-        Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem23, Me.ToolStripMenuItem20, Me.ChangeSessionToolStripMenuItem, Me.ChangePasswordToolStripMenuItem, Me.ToolStripMenuItem26, Me.ToolStripMenuItem12, Me.NarrationUpdateToolStripMenuItem, Me.BonusEntryBankDrToolStripMenuItem, Me.ToolStripMenuItem10, Me.SendBulkSmsToolStripMenuItem, Me.ToolStripMenuItem19, Me.LogOffToolStripMenuItem, Me.BonusTransferToolStripMenuItem, Me.ExitToolStripMenuItem, Me.NoOfDaysToolStripMenuItem, Me.ToolStripMenuItem32, Me.BonusToolStripMenuItem, Me.UnathrToolStripMenuItem, Me.SessionPermissionToUserToolStripMenuItem, Me.TCSMasterToolStripMenuItem, Me.ExcelDataToolStripMenuItem, Me.SessionTransferToolStripMenuItem, Me.UpdateSaleHeadToolStripMenuItem})
+        Me.ToolsToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem23, Me.ToolStripMenuItem20, Me.ChangeSessionToolStripMenuItem, Me.ChangePasswordToolStripMenuItem, Me.ToolStripMenuItem26, Me.ToolStripMenuItem12, Me.NarrationUpdateToolStripMenuItem, Me.BonusEntryBankDrToolStripMenuItem, Me.ToolStripMenuItem10, Me.SendBulkSmsToolStripMenuItem, Me.ToolStripMenuItem19, Me.LogOffToolStripMenuItem, Me.BonusTransferToolStripMenuItem, Me.ExitToolStripMenuItem, Me.NoOfDaysToolStripMenuItem, Me.ToolStripMenuItem32, Me.BonusToolStripMenuItem, Me.UnathrToolStripMenuItem, Me.SessionPermissionToUserToolStripMenuItem, Me.TCSMasterToolStripMenuItem, Me.ExcelDataToolStripMenuItem, Me.ToolStripMenuItem43, Me.SessionTransferToolStripMenuItem, Me.UpdateSaleHeadToolStripMenuItem})
         Me.ToolsToolStripMenuItem.Name = "ToolsToolStripMenuItem"
         Me.ToolsToolStripMenuItem.Size = New System.Drawing.Size(47, 20)
         Me.ToolsToolStripMenuItem.Text = "&Tools"
@@ -2010,11 +2017,11 @@ Partial Class frmMDI
         Me.Label2.TabIndex = 93
         Me.Label2.Text = "--"
         '
-        'ToolStripMenuItem42
+        'ToolStripMenuItem43
         '
-        Me.ToolStripMenuItem42.Name = "ToolStripMenuItem42"
-        Me.ToolStripMenuItem42.Size = New System.Drawing.Size(342, 22)
-        Me.ToolStripMenuItem42.Text = "Ledger New"
+        Me.ToolStripMenuItem43.Name = "ToolStripMenuItem43"
+        Me.ToolStripMenuItem43.Size = New System.Drawing.Size(236, 22)
+        Me.ToolStripMenuItem43.Text = "Voucher Data To Excel"
         '
         'frmMDI
         '
@@ -2323,4 +2330,5 @@ Partial Class frmMDI
     Friend WithEvents ToolStripMenuItem41 As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents CDToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripMenuItem42 As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents ToolStripMenuItem43 As System.Windows.Forms.ToolStripMenuItem
 End Class

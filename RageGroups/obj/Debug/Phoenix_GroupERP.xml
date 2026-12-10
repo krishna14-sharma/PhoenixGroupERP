@@ -294,6 +294,26 @@ Represents the connection and commands used to retrieve and save data.
  produce, or CSV / tab-separated text. Every cell comes back as text in a plain grid; the header row and
  the columns are then found by their captions (Txn Date, Cheque No, Withdrawal, Deposit, Balance ...).
  </summary>
+</member><member name="F:Phoenix_GroupERP.frmVentryExport.GroupOf">
+	<summary>The group of a line: the account's current group in the master, else the group saved on the entry.</summary>
+</member><member name="M:Phoenix_GroupERP.frmVentryExport.RunExport(System.String,System.String,System.DateTime,System.DateTime,System.Collections.Generic.List{System.String},System.String)">
+	<summary>Reads the entries and writes the workbook. Runs on the background thread.</summary>
+</member><member name="P:Phoenix_GroupERP.frmVentryExport.XlsxStreamWriter.CrcCountStream.Inner">
+	<summary>The file stream the deflated bytes go to.</summary>
+</member><member name="T:Phoenix_GroupERP.frmVentryExport.XlsxStreamWriter.CrcCountStream">
+	<summary>Counts and CRCs the uncompressed bytes written to the deflate stream.</summary>
+</member><member name="T:Phoenix_GroupERP.frmVentryExport.XlsxStreamWriter">
+	<summary>
+ Writes an .xlsx file row by row: the sheet XML is deflated straight into the zip (sizes in a data
+ descriptor), so nothing large is kept in memory. A new sheet starts every 1,000,000 rows.
+ </summary>
+</member><member name="T:Phoenix_GroupERP.frmVentryExport">
+	<summary>
+ Export the voucher entries (VENTRY) of a period to an Excel workbook (.xlsx), leaving out chosen account
+ groups (STAFF, FARM STAFF, STAFF HO ... are ticked by default). Needs no Excel and no extra DLL.
+ Rows are read and written one by one (streamed), so big periods do not fill the memory; a sheet holds
+ up to 1,000,000 rows, more go to the next sheet. The export runs in the background and can be cancelled.
+ </summary>
 </member><member name="M:Phoenix_GroupERP.CommandPalette.ShowFor(System.Windows.Forms.Form,System.Collections.Generic.List{Phoenix_GroupERP.MenuCommand},System.String)">
 	<summary>Shows the palette over <paramref name="owner"/>; runs the chosen command after it closes.</summary>
 </member><member name="T:Phoenix_GroupERP.CommandPalette">
@@ -834,6 +854,21 @@ Represents a strongly typed in-memory cache of data.
 	<summary>
 Represents the connection and commands used to retrieve and save data.
 </summary>
+</member><member name="M:Phoenix_GroupERP.PurchaseNarration.Read(System.String,System.String)">
+	<summary>The narration saved on the voucher in VENTRY ("" when not found). The party line (Pay_mode '-') is preferred.</summary>
+</member><member name="M:Phoenix_GroupERP.PurchaseNarration.AfterFirstHash(System.String)">
+	<summary>
+ The typed narration of a purchase: the text after the first "#", up to the "Veh.no-" / " Inw. No.-" details
+ (or the next "#") that the save adds after it.
+ </summary>
+</member><member name="M:Phoenix_GroupERP.PurchaseNarration.BeforeFirstHash(System.String)">
+	<summary>The text before the first "#" (narration saved as  typed#product#...).</summary>
+</member><member name="T:Phoenix_GroupERP.PurchaseNarration">
+	<summary>
+ Gets back the narration typed on a purchase-type voucher, for Modify.
+ The save keeps it inside the voucher narration of VENTRY, e.g.
+   BILL NO 329 DT.22/Sep/2026 ITEM 100 No @1310,#typed narration Veh.no-... Inw. No.-L/542 Inw Date ... #PO.No/M796Stock No-13#
+ </summary>
 </member><member name="T:Phoenix_GroupERP.CrPrint_data.CRPrintDataTable">
 	<summary>
 Represents the strongly named DataTable class.
@@ -1068,6 +1103,18 @@ Represents a strongly typed in-memory cache of data.
 	<summary>
 Represents the connection and commands used to retrieve and save data.
 </summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchasePoultrty_NewGstWithTds.PickCombo(System.Windows.Forms.ComboBox,System.String)">
+	<summary>Selects the item whose text is value (works for drop-down lists and bound lists).</summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchasePoultrty_NewGstWithTds.PickMasterRow(System.Windows.Forms.ComboBox,System.String,System.String,System.String,System.String)">
+	<summary>Moves a master-bound combo (TdsMater / TCSMaster) to the row with this type and per.</summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchasePoultrty_NewGstWithTds.VoucherAccount(System.String,System.Double,System.String,System.String)">
+	<summary>Account code of the voucher line (not the party) carrying this amount on the given side.</summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchasePoultrty_NewGstWithTds.LoadAccount(System.String,System.String,System.Windows.Forms.ComboBox,System.Windows.Forms.ComboBox,System.Windows.Forms.ComboBox,System.Windows.Forms.ComboBox)">
+	<summary>Fills a code / head / group / sub-group set of combos with one account (as the TDS / TCS pickers do).</summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchasePoultrty_NewGstWithTds.TextBetween(System.String,System.String,System.String[])">
+	<summary>Text after startMarker up to the first of the end markers ("" when not there).</summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchasePoultrty_NewGstWithTds.SetVouDate(System.Object)">
+	<summary>Shows the saved voucher date; the allowed range is widened to that date so Update keeps it.</summary>
 </member><member name="F:Phoenix_GroupERP.GMod.SwitchToSession">
 	<summary>Set by Change Session: the main window closes and the login re-opens the app in this session.</summary>
 </member><member name="F:Phoenix_GroupERP.GMod.SwitchToCompany">
@@ -1396,6 +1443,32 @@ Represents the connection and commands used to retrieve and save data.
 	<summary>Writes one ledger. Returns False (nothing written) when it has no entries and no opening.</summary>
 </member><member name="M:Phoenix_GroupERP.DosLedgerWriter.SendToPrinter(System.String,System.Windows.Forms.IWin32Window)">
 	<summary>Sends the file to the dot-matrix printer through printfile.bat (as before).</summary>
+</member><member name="M:Phoenix_GroupERP.VoucherNumber.NextVouNo(System.Data.SqlClient.SqlConnection,System.Data.SqlClient.SqlTransaction,System.String,System.String,System.String,System.String)">
+	<summary>The next number for the voucher type: the highest of dummy_VENTRY (this session) and VENTRY, plus 1.</summary>
+</member><member name="M:Phoenix_GroupERP.VoucherNumber.NextVouNo(System.Data.SqlClient.SqlConnection,System.Data.SqlClient.SqlTransaction,System.String,System.String)">
+	<summary>For screens that save straight into VENTRY: the highest number in VENTRY, plus 1.</summary>
+</member><member name="M:Phoenix_GroupERP.VoucherNumber.NextForForm(System.String)">
+	<summary>
+ Next number of the voucher type in VENTRY (exact voucher type), for nxtvno() of the entry screens.
+ During a save (a transaction is open on GMod.SqlConn) it is read inside that transaction with a lock, so two
+ users saving together wait for each other and never get the same number. Otherwise (showing the next number
+ on the screen) it is read on its own connection. Blank and non-numeric voucher numbers are ignored.
+ On any problem it shows the reason and returns "" - the screen then stops the save.
+ </summary>
+</member><member name="M:Phoenix_GroupERP.VoucherNumber.ActiveTransaction(System.Data.SqlClient.SqlConnection)">
+	<summary>The transaction currently open on the connection (the save in progress), or Nothing.</summary>
+</member><member name="T:Phoenix_GroupERP.VoucherNumber">
+	<summary>
+ Safe next voucher number, taken INSIDE the save transaction.
+
+ The old nxtvno() read the number on a separate connection; when that failed (another user's save still
+ running, or a blank / non-numeric vou_no already in the table) it only showed a message and the voucher
+ was saved with a BLANK number. Here:
+   - the number is read on the same connection and transaction as the save, with UPDLOCK + HOLDLOCK,
+     so two users saving at the same moment wait for each other and never get the same number;
+   - blank and non-numeric voucher numbers are ignored instead of breaking the query;
+   - any problem raises an error, so the caller rolls back and nothing is saved without a number.
+ </summary>
 </member><member name="T:Phoenix_GroupERP.DataSet12.pageingDataTable">
 	<summary>
 Represents the strongly named DataTable class.
