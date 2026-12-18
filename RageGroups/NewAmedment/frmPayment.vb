@@ -115,7 +115,13 @@ Public Class frmPayment
 
         cmbAreaName.DataSource = GMod.ds.Tables("Area")
         cmbAreaName.DisplayMember = "Areaname"
+
+        ' party balance shown above the A/c head (updates while you pick the head and type the amount)
+        partyBal = PartyBalance.Attach(Me, New Point(130, 90), cmbcode, txtDramt, txtCrmat, dgPayment, 1, 2, 3,
+                                       Function() i,
+                                       Function() If(btnSave.Enabled, Nothing, New String() {cmbvoutype.Text, txtvou_no.Text}))
     End Sub
+    Private partyBal As PartyBalance
 
     Private Sub dgPayment_CellContentClick(ByVal sender As System.Object, ByVal e As System.Windows.Forms.DataGridViewCellEventArgs) Handles dgPayment.CellContentClick
 
@@ -316,6 +322,7 @@ Public Class frmPayment
                 'cmd2.ExecuteNonQuery()
                 trans.Commit()
                 MsgBox(cmbvoutype.Text & " / " & txtvou_no.Text, MsgBoxStyle.Information)
+                If partyBal IsNot Nothing Then partyBal.Reload()
 
                 dgPayment.Rows.Clear()
                 DataGridView1.Rows.Clear()
@@ -522,6 +529,10 @@ Public Class frmPayment
             '  " and acc_code='" & lblpartycode.Text & "' and cmp_id='" & GMod.Cmpid & "'"
             'GMod.SqlExecuteNonQuery(sql)
         End If
+
+        partyBal = PartyBalance.Attach(Me, New Point(130, 90), cmbcode, txtDramt, txtCrmat, dgPayment, 1, 2, 3,
+                                     Function() i,
+                                     Function() If(btnSave.Enabled, Nothing, New String() {cmbvoutype.Text, txtvou_no.Text}))
 
     End Sub
 

@@ -87,7 +87,7 @@ Public Class frmPaymentandChqprint
             Label6.Text = cmbvoutype.Text
     End Sub
 
-
+    Private partyBal As PartyBalance
     Private Sub frmPayment_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
         'date set to server date 
 
@@ -685,6 +685,14 @@ Public Class frmPaymentandChqprint
         End Try
 
         Try
+            partyBal = PartyBalance.Attach(Me, New Point(870, 35), cmbcode, txtDramt, txtCrmat, dgPayment, 1, 2, 3,
+                                   Function() i,
+                                   Function() If(btnSave.Enabled, Nothing, New String() {cmbvoutype.Text, txtvou_no.Text}))
+        Catch ex As Exception
+            MsgBox(txtDramt.ToString)
+        End Try
+
+        Try
             'cmbcode.Enabled = False
             sql = "select account_code from " & GMod.ACC_HEAD & " where account_head_name = '" & cmbAcHead.Text & "' and  Area_code ='" & cmbAreaCode.Text & "'"
             GMod.DataSetRet(sql, "account_codepayment")
@@ -775,6 +783,8 @@ Public Class frmPaymentandChqprint
             Me.Close()
         End Try
         'GMod.DataSetRet("select * from chqlayout where acc_head_code='" & cmbcode.Text & "'", "chq")
+        
+
     End Sub
     Private Sub cmbRefType_KeyUp(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyEventArgs)
         If e.KeyCode = Keys.Enter Then
@@ -1148,5 +1158,9 @@ Public Class frmPaymentandChqprint
     
     Private Sub chkAllVendor_CheckedChanged(sender As Object, e As EventArgs) Handles chkAllVendor.CheckedChanged
         FillParty()
+    End Sub
+
+    Private Sub cmbcode_LocationChanged(sender As Object, e As EventArgs) Handles cmbcode.LocationChanged
+
     End Sub
 End Class

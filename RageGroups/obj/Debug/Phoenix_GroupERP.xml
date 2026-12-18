@@ -6,7 +6,31 @@ Phoenix_GroupERP
 </name>
 </assembly>
 <members>
-<member name="P:Phoenix_GroupERP.MenuCommand.IsUsable">
+<member name="M:Phoenix_GroupERP.PartyBalance.Attach(System.Windows.Forms.Control,System.Drawing.Point,System.Windows.Forms.ComboBox,System.Windows.Forms.TextBox,System.Windows.Forms.TextBox,System.Windows.Forms.DataGridView,System.Int32,System.Int32,System.Int32,System.Func{System.Int32},System.Func{System.String[]})">
+	<param name="host">The form (or panel) the label goes on.</param>
+	<param name="location">Where the label goes.</param>
+	<param name="codeCombo">The account-code combo (cmbcode).</param>
+	<param name="drText">Dr amount box, or Nothing.</param>
+	<param name="crText">Cr amount box, or Nothing.</param>
+	<param name="linesGrid">Grid of lines already added, or Nothing.</param>
+	<param name="editingRowIndex">Row being edited in the grid (-1 when adding a new line), or Nothing.</param>
+	<param name="voucherBeingModified">{vou_type, vou_no} while modifying (its saved lines are left out, they are in the grid), else Nothing.</param>
+</member><member name="M:Phoenix_GroupERP.PartyBalance.Reload">
+	<summary>Reads the balance again (call after the voucher is saved).</summary>
+</member><member name="M:Phoenix_GroupERP.PartyBalance.Fmt(System.Double)">
+	<summary>1,23,456.00 Dr / Cr</summary>
+</member><member name="M:Phoenix_GroupERP.PartyBalance.ReadBalance(System.String,System.String[],System.Double@)">
+	<summary>Dr is +, Cr is -. Returns False if it could not be read.</summary>
+</member><member name="T:Phoenix_GroupERP.PartyBalance">
+	<summary>
+ Shows the balance of the selected account on an entry form, e.g.
+     Balance : 1,23,456.00 Cr     After this voucher : 98,456.00 Cr
+ Balance = opening (ACC_HEAD) + all saved entries (VENTRY, BANKREC left out).
+ "After this voucher" also counts the lines already added to the grid and the amount being typed.
+ One line in the form's Load is enough:
+     PartyBalance.Attach(Me, New Point(130, 90), cmbcode, txtDramt, txtCrmat, dgPayment, 1, 2, 3, ...)
+ </summary>
+</member><member name="P:Phoenix_GroupERP.MenuCommand.IsUsable">
 	<summary>True when the user may run it right now (role rights are applied by switching items off).</summary>
 </member><member name="T:Phoenix_GroupERP.MenuCommand">
 	<summary>One clickable command from the main menu (a leaf menu item).</summary>
