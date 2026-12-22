@@ -441,10 +441,16 @@
     <Compile Include="NewAmedment\Reports\frmBOIRtgs.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="NewAmedment\Reports\frmCustomerAgeing.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="NewAmedment\Reports\frmLedgerNew.designer.vb">
       <DependentUpon>frmLedgerNew.vb</DependentUpon>
     </Compile>
     <Compile Include="NewAmedment\Reports\frmLedgerNew.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NewAmedment\Reports\frmPurchaseTrial.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="NewAmedment\Reports\frmTaxAudit3CD.Designer.vb" />

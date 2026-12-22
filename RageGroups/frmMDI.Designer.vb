@@ -161,6 +161,7 @@ Partial Class frmMDI
         Me.PurchaseRegisterGridViewToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.TCSReportToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.StockRegisterToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.PurchaseTrialToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ExpensesToolStripMenuItem2 = New System.Windows.Forms.ToolStripMenuItem()
         Me.DailyExpensesToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.TdsReportToolStripMenuItem1 = New System.Windows.Forms.ToolStripMenuItem()
@@ -254,6 +255,7 @@ Partial Class frmMDI
         Me.SessionPermissionToUserToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.TCSMasterToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ExcelDataToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem43 = New System.Windows.Forms.ToolStripMenuItem()
         Me.SessionTransferToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.UpdateSaleHeadToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.ChequeToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
@@ -292,7 +294,7 @@ Partial Class frmMDI
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
         Me.PictureBox3 = New System.Windows.Forms.PictureBox()
         Me.Label2 = New System.Windows.Forms.Label()
-        Me.ToolStripMenuItem43 = New System.Windows.Forms.ToolStripMenuItem()
+        Me.CustomerOutstandingAgeingToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuStripRagaGroup.SuspendLayout()
         Me.StatusStrip1.SuspendLayout()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -969,7 +971,7 @@ Partial Class frmMDI
         '
         'SaleToolStripMenuItem3
         '
-        Me.SaleToolStripMenuItem3.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SaleRegisterToolStripMenuItem, Me.SaleRegisterOthersToolStripMenuItem, Me.InvoiceReceiptDetialsToolStripMenuItem, Me.SaleProductWiseToolStripMenuItem, Me.SaleRepAreaDetialsToolStripMenuItem, Me.FinishedProductLedgerToolStripMenuItem, Me.TempInvoiceToolStripMenuItem, Me.MortalityReportToolStripMenuItem, Me.DisbursmentRegisterToolStripMenuItem, Me.CustomerBalanceLetterToolStripMenuItem, Me.MissingToolStripMenuItem, Me.PhoenixHAtchriesGSTR1ToolStripMenuItem, Me.Customer5000000ToolStripMenuItem, Me.PrintInvoiceHatcheryToolStripMenuItem})
+        Me.SaleToolStripMenuItem3.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.SaleRegisterToolStripMenuItem, Me.SaleRegisterOthersToolStripMenuItem, Me.InvoiceReceiptDetialsToolStripMenuItem, Me.SaleProductWiseToolStripMenuItem, Me.SaleRepAreaDetialsToolStripMenuItem, Me.FinishedProductLedgerToolStripMenuItem, Me.TempInvoiceToolStripMenuItem, Me.MortalityReportToolStripMenuItem, Me.DisbursmentRegisterToolStripMenuItem, Me.CustomerBalanceLetterToolStripMenuItem, Me.MissingToolStripMenuItem, Me.PhoenixHAtchriesGSTR1ToolStripMenuItem, Me.Customer5000000ToolStripMenuItem, Me.PrintInvoiceHatcheryToolStripMenuItem, Me.CustomerOutstandingAgeingToolStripMenuItem})
         Me.SaleToolStripMenuItem3.Name = "SaleToolStripMenuItem3"
         Me.SaleToolStripMenuItem3.Size = New System.Drawing.Size(269, 22)
         Me.SaleToolStripMenuItem3.Text = "Sale"
@@ -977,90 +979,90 @@ Partial Class frmMDI
         'SaleRegisterToolStripMenuItem
         '
         Me.SaleRegisterToolStripMenuItem.Name = "SaleRegisterToolStripMenuItem"
-        Me.SaleRegisterToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.SaleRegisterToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.SaleRegisterToolStripMenuItem.Text = "Sale Register"
         '
         'SaleRegisterOthersToolStripMenuItem
         '
         Me.SaleRegisterOthersToolStripMenuItem.Name = "SaleRegisterOthersToolStripMenuItem"
-        Me.SaleRegisterOthersToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.SaleRegisterOthersToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.SaleRegisterOthersToolStripMenuItem.Text = "Sale Register Other's"
         '
         'InvoiceReceiptDetialsToolStripMenuItem
         '
         Me.InvoiceReceiptDetialsToolStripMenuItem.Name = "InvoiceReceiptDetialsToolStripMenuItem"
-        Me.InvoiceReceiptDetialsToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.InvoiceReceiptDetialsToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.InvoiceReceiptDetialsToolStripMenuItem.Text = "Invoice/Receipt Detials"
         '
         'SaleProductWiseToolStripMenuItem
         '
         Me.SaleProductWiseToolStripMenuItem.Name = "SaleProductWiseToolStripMenuItem"
-        Me.SaleProductWiseToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.SaleProductWiseToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.SaleProductWiseToolStripMenuItem.Text = "Sale Product wise"
         '
         'SaleRepAreaDetialsToolStripMenuItem
         '
         Me.SaleRepAreaDetialsToolStripMenuItem.Name = "SaleRepAreaDetialsToolStripMenuItem"
-        Me.SaleRepAreaDetialsToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.SaleRepAreaDetialsToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.SaleRepAreaDetialsToolStripMenuItem.Text = "Sale Rep Area Detials"
         '
         'FinishedProductLedgerToolStripMenuItem
         '
         Me.FinishedProductLedgerToolStripMenuItem.Name = "FinishedProductLedgerToolStripMenuItem"
-        Me.FinishedProductLedgerToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.FinishedProductLedgerToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.FinishedProductLedgerToolStripMenuItem.Text = "Finished Product Ledger"
         '
         'TempInvoiceToolStripMenuItem
         '
         Me.TempInvoiceToolStripMenuItem.Name = "TempInvoiceToolStripMenuItem"
-        Me.TempInvoiceToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.TempInvoiceToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.TempInvoiceToolStripMenuItem.Text = "Temp Invoice"
         '
         'MortalityReportToolStripMenuItem
         '
         Me.MortalityReportToolStripMenuItem.Name = "MortalityReportToolStripMenuItem"
-        Me.MortalityReportToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.MortalityReportToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.MortalityReportToolStripMenuItem.Text = "Mortality Report"
         '
         'DisbursmentRegisterToolStripMenuItem
         '
         Me.DisbursmentRegisterToolStripMenuItem.Name = "DisbursmentRegisterToolStripMenuItem"
-        Me.DisbursmentRegisterToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.DisbursmentRegisterToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.DisbursmentRegisterToolStripMenuItem.Text = "Disbursment Register"
         '
         'CustomerBalanceLetterToolStripMenuItem
         '
         Me.CustomerBalanceLetterToolStripMenuItem.Name = "CustomerBalanceLetterToolStripMenuItem"
-        Me.CustomerBalanceLetterToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.CustomerBalanceLetterToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.CustomerBalanceLetterToolStripMenuItem.Text = "Customer Balance Letter"
         '
         'MissingToolStripMenuItem
         '
         Me.MissingToolStripMenuItem.Name = "MissingToolStripMenuItem"
-        Me.MissingToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.MissingToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.MissingToolStripMenuItem.Text = "Missing TR"
         '
         'PhoenixHAtchriesGSTR1ToolStripMenuItem
         '
         Me.PhoenixHAtchriesGSTR1ToolStripMenuItem.Name = "PhoenixHAtchriesGSTR1ToolStripMenuItem"
-        Me.PhoenixHAtchriesGSTR1ToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.PhoenixHAtchriesGSTR1ToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.PhoenixHAtchriesGSTR1ToolStripMenuItem.Text = "Phoenix Hatchries GSTR-1"
         '
         'Customer5000000ToolStripMenuItem
         '
         Me.Customer5000000ToolStripMenuItem.Name = "Customer5000000ToolStripMenuItem"
-        Me.Customer5000000ToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.Customer5000000ToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.Customer5000000ToolStripMenuItem.Text = "Customer>5000000"
         '
         'PrintInvoiceHatcheryToolStripMenuItem
         '
         Me.PrintInvoiceHatcheryToolStripMenuItem.Name = "PrintInvoiceHatcheryToolStripMenuItem"
-        Me.PrintInvoiceHatcheryToolStripMenuItem.Size = New System.Drawing.Size(211, 22)
+        Me.PrintInvoiceHatcheryToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.PrintInvoiceHatcheryToolStripMenuItem.Text = "Print Invoice Hatchery"
         '
         'PurchaseToolStripMenuItem3
         '
-        Me.PurchaseToolStripMenuItem3.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PurchaseRegisterToolStripMenuItem, Me.PurchasePaymentToolStripMenuItem, Me.JournalPurchaseRegisterToolStripMenuItem, Me.PurchaseQtyMonthlyToolStripMenuItem, Me.PurchaseSummaryToolStripMenuItem, Me.PoAndBillReportToolStripMenuItem, Me.CFormReportToolStripMenuItem, Me.Form49ReportToolStripMenuItem, Me.PToolStripMenuItem, Me.ToolStripMenuItem33, Me.PartyBalanceLetterToolStripMenuItem, Me.TrailWSOSToolStripMenuItem, Me.GSTRegisterToolStripMenuItem, Me.PurchaseRegisterGridViewToolStripMenuItem, Me.TCSReportToolStripMenuItem, Me.StockRegisterToolStripMenuItem})
+        Me.PurchaseToolStripMenuItem3.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.PurchaseRegisterToolStripMenuItem, Me.PurchasePaymentToolStripMenuItem, Me.JournalPurchaseRegisterToolStripMenuItem, Me.PurchaseQtyMonthlyToolStripMenuItem, Me.PurchaseSummaryToolStripMenuItem, Me.PoAndBillReportToolStripMenuItem, Me.CFormReportToolStripMenuItem, Me.Form49ReportToolStripMenuItem, Me.PToolStripMenuItem, Me.ToolStripMenuItem33, Me.PartyBalanceLetterToolStripMenuItem, Me.TrailWSOSToolStripMenuItem, Me.GSTRegisterToolStripMenuItem, Me.PurchaseRegisterGridViewToolStripMenuItem, Me.TCSReportToolStripMenuItem, Me.StockRegisterToolStripMenuItem, Me.PurchaseTrialToolStripMenuItem})
         Me.PurchaseToolStripMenuItem3.Name = "PurchaseToolStripMenuItem3"
         Me.PurchaseToolStripMenuItem3.Size = New System.Drawing.Size(269, 22)
         Me.PurchaseToolStripMenuItem3.Text = "Purchase"
@@ -1161,6 +1163,12 @@ Partial Class frmMDI
         Me.StockRegisterToolStripMenuItem.Name = "StockRegisterToolStripMenuItem"
         Me.StockRegisterToolStripMenuItem.Size = New System.Drawing.Size(220, 22)
         Me.StockRegisterToolStripMenuItem.Text = "Stock Register"
+        '
+        'PurchaseTrialToolStripMenuItem
+        '
+        Me.PurchaseTrialToolStripMenuItem.Name = "PurchaseTrialToolStripMenuItem"
+        Me.PurchaseTrialToolStripMenuItem.Size = New System.Drawing.Size(220, 22)
+        Me.PurchaseTrialToolStripMenuItem.Text = "Purchase Trial"
         '
         'ExpensesToolStripMenuItem2
         '
@@ -1728,6 +1736,12 @@ Partial Class frmMDI
         Me.ExcelDataToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
         Me.ExcelDataToolStripMenuItem.Text = "Excel Data"
         '
+        'ToolStripMenuItem43
+        '
+        Me.ToolStripMenuItem43.Name = "ToolStripMenuItem43"
+        Me.ToolStripMenuItem43.Size = New System.Drawing.Size(236, 22)
+        Me.ToolStripMenuItem43.Text = "Voucher Data To Excel"
+        '
         'SessionTransferToolStripMenuItem
         '
         Me.SessionTransferToolStripMenuItem.Name = "SessionTransferToolStripMenuItem"
@@ -2017,11 +2031,11 @@ Partial Class frmMDI
         Me.Label2.TabIndex = 93
         Me.Label2.Text = "--"
         '
-        'ToolStripMenuItem43
+        'CustomerOutstandingAgeingToolStripMenuItem
         '
-        Me.ToolStripMenuItem43.Name = "ToolStripMenuItem43"
-        Me.ToolStripMenuItem43.Size = New System.Drawing.Size(236, 22)
-        Me.ToolStripMenuItem43.Text = "Voucher Data To Excel"
+        Me.CustomerOutstandingAgeingToolStripMenuItem.Name = "CustomerOutstandingAgeingToolStripMenuItem"
+        Me.CustomerOutstandingAgeingToolStripMenuItem.Size = New System.Drawing.Size(236, 22)
+        Me.CustomerOutstandingAgeingToolStripMenuItem.Text = "Customer Outstanding Ageing"
         '
         'frmMDI
         '
@@ -2331,4 +2345,6 @@ Partial Class frmMDI
     Friend WithEvents CDToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripMenuItem42 As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripMenuItem43 As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents PurchaseTrialToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
+    Friend WithEvents CustomerOutstandingAgeingToolStripMenuItem As System.Windows.Forms.ToolStripMenuItem
 End Class

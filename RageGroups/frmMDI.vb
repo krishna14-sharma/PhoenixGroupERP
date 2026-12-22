@@ -1721,4 +1721,14 @@ Public Class frmMDI
         Dim t1 As New frmVentryExport
         t1.ShowDialog()
     End Sub
+
+    Private Sub PurchaseTrialToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PurchaseTrialToolStripMenuItem.Click
+        Dim f As New frmPurchaseTrial()
+        f.ShowDialog()
+    End Sub
+
+    Private Sub CustomerOutstandingAgeingToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles CustomerOutstandingAgeingToolStripMenuItem.Click
+        Dim f As New frmCustomerAgeing
+        f.ShowDialog()
+    End Sub
 End Class

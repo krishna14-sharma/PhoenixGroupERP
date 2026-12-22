@@ -6,29 +6,21 @@ Phoenix_GroupERP
 </name>
 </assembly>
 <members>
-<member name="M:Phoenix_GroupERP.PartyBalance.Attach(System.Windows.Forms.Control,System.Drawing.Point,System.Windows.Forms.ComboBox,System.Windows.Forms.TextBox,System.Windows.Forms.TextBox,System.Windows.Forms.DataGridView,System.Int32,System.Int32,System.Int32,System.Func{System.Int32},System.Func{System.String[]})">
-	<param name="host">The form (or panel) the label goes on.</param>
-	<param name="location">Where the label goes.</param>
-	<param name="codeCombo">The account-code combo (cmbcode).</param>
-	<param name="drText">Dr amount box, or Nothing.</param>
-	<param name="crText">Cr amount box, or Nothing.</param>
-	<param name="linesGrid">Grid of lines already added, or Nothing.</param>
-	<param name="editingRowIndex">Row being edited in the grid (-1 when adding a new line), or Nothing.</param>
-	<param name="voucherBeingModified">{vou_type, vou_no} while modifying (its saved lines are left out, they are in the grid), else Nothing.</param>
-</member><member name="M:Phoenix_GroupERP.PartyBalance.Reload">
-	<summary>Reads the balance again (call after the voucher is saved).</summary>
-</member><member name="M:Phoenix_GroupERP.PartyBalance.Fmt(System.Double)">
-	<summary>1,23,456.00 Dr / Cr</summary>
-</member><member name="M:Phoenix_GroupERP.PartyBalance.ReadBalance(System.String,System.String[],System.Double@)">
-	<summary>Dr is +, Cr is -. Returns False if it could not be read.</summary>
-</member><member name="T:Phoenix_GroupERP.PartyBalance">
+<member name="M:Phoenix_GroupERP.frmCustomerAgeing.EntryWhere(System.String)">
+	<summary>Customer entries up to the as-on date - same rule as the Customer Trial.</summary>
+</member><member name="M:Phoenix_GroupERP.frmCustomerAgeing.Age(Phoenix_GroupERP.frmCustomerAgeing.CustRow,System.Collections.Generic.List{System.Collections.Generic.KeyValuePair{System.DateTime,System.Double}},System.DateTime,System.DateTime,System.Int32,System.Int32)">
+	<summary>FIFO: spreads a Dr balance over the newest debits (newest first); what is left is the opening.</summary>
+</member><member name="T:Phoenix_GroupERP.frmCustomerAgeing">
 	<summary>
- Shows the balance of the selected account on an entry form, e.g.
-     Balance : 1,23,456.00 Cr     After this voucher : 98,456.00 Cr
- Balance = opening (ACC_HEAD) + all saved entries (VENTRY, BANKREC left out).
- "After this voucher" also counts the lines already added to the grid and the amount being typed.
- One line in the form's Load is enough:
-     PartyBalance.Attach(Me, New Point(130, 90), cmbcode, txtDramt, txtCrmat, dgPayment, 1, 2, 3, ...)
+ CUSTOMER AGEING OUTSTANDING  (as on a date)   0-45 / 46-90 / above 90 days
+ Everything comes from VENTRY (+ the opening balance in the account master):
+   customers  = accounts of group CUSTOMER (same rule as the Customer Trial: BANKREC and Pay_mode '-' left out)
+   balance    = opening + Dr - Cr up to the as-on date
+   ageing     = FIFO: receipts / credits clear the oldest debits first, so the balance is made of the
+                latest debits. Each unpaid debit is aged from its voucher date to the as-on date.
+                The opening balance counts as a debit on the first day of the year.
+   Cr balance = shown as Advance, not aged.
+ Double-click a customer to see the bills that make up the balance. No designer file.
  </summary>
 </member><member name="P:Phoenix_GroupERP.MenuCommand.IsUsable">
 	<summary>True when the user may run it right now (role rights are applied by switching items off).</summary>
@@ -508,6 +500,45 @@ Represents a strongly typed in-memory cache of data.
 	<summary>
 Represents the connection and commands used to retrieve and save data.
 </summary>
+</member><member name="T:Phoenix_GroupERP.frmPurchaseTrial.PurLine">
+	<summary>One item line of one purchase bill.</summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchaseTrial.ReadDrNotes(System.DateTime,System.DateTime,System.Collections.Generic.List{Phoenix_GroupERP.frmPurchaseTrial.PurLine})">
+	<summary>
+ Debit notes (purchase returns, vou_type like "DR NOTE", saved by frmDrNote) as minus lines,
+ so they are taken off the product they belong to. Qty / GST come from Purchase_Data of the note.
+ Unit and W-S / O-S, when the note has none, are taken from the purchases of the same product + item.
+ </summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchaseTrial.CountSame(System.Collections.Generic.List{Phoenix_GroupERP.frmPurchaseTrial.PurLine},Phoenix_GroupERP.frmPurchaseTrial.PurLine)">
+	<summary>How many earlier lines of the same voucher have the same item (to pick the right narration part).</summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchaseTrial.ParseNarration(System.String,Phoenix_GroupERP.frmPurchaseTrial.PurLine,System.Int32)">
+	<summary>
+ Reads product, qty, unit and rate of one item from the narration.
+   new form : BILL NO 12 DT.21/05/2026 FEED,MAIZE 1000 KG @20.5,W-S,SOYA,DOC 500 KG @40,W-S,#...
+   old form : BILL NO 12 DT.21/05/2026 MAIZE 1000 KG @20.5,DOC 500 KG @40,#...
+ occurrence = 0 for the first time the item is in the bill, 1 for the second, ...
+ </summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchaseTrial.NormState(System.String)">
+	<summary>"W-S", "WS", "w-s" gives W-S ; "O-S", "0-S", "OS" gives O-S ; anything else gives ""</summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchaseTrial.Summary(System.Collections.Generic.IEnumerable{Phoenix_GroupERP.frmPurchaseTrial.PurLine},System.Boolean,System.Boolean,System.Boolean)">
+	<summary>Product-wise rows (optionally item-wise and W-S / O-S wise), with W-S / O-S sub totals and a grand total.</summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchaseTrial.SaveWorkbook(System.String,System.String,System.Collections.Generic.List{Phoenix_GroupERP.frmPurchaseTrial.ProdRow},System.Collections.Generic.List{Phoenix_GroupERP.frmPurchaseTrial.ProdRow},System.Boolean,System.Boolean,System.Boolean)">
+	<summary>Two sheets in the layout of PURCHASE_TRIAL.xlsx: TAXABLE PURCHASE and TAX FREE PURCHASE.</summary>
+</member><member name="M:Phoenix_GroupERP.frmPurchaseTrial.MiniXlsx.WriteZip(System.String,System.Collections.Generic.List{System.Collections.Generic.KeyValuePair{System.String,System.String}})">
+	<summary>Plain (stored) zip - Excel opens it fine.</summary>
+</member><member name="T:Phoenix_GroupERP.frmPurchaseTrial.MiniXlsx">
+	<summary>Very small .xlsx writer (no Excel, no extra DLL): text, numbers, 4 styles.</summary>
+</member><member name="T:Phoenix_GroupERP.frmPurchaseTrial">
+	<summary>
+ PURCHASE TRIAL - product-wise purchase for a period, in two parts:
+   1. TAXABLE PURCHASE  (items with GST / IGST)  : Qty, Taxable amount, GST, IGST, Amount with GST
+   2. TAX FREE PURCHASE (items without GST)      : Qty, Purchase amount
+ Source: the purchase vouchers in VENTRY (narration "BILL NO ... DT. ...").
+   - Amount   : the item Dr line of the voucher (Entry_id -4)
+   - GST/IGST : the GST Dr lines of the same voucher and item (Entry_id -3, TaxType GST / IGST)
+   - Product, Qty, Unit, Rate : read from the narration  "PRODUCT,ITEM 100 KG @25.5,W-S,"
+ Double-click a product to see its bills. Excel button saves both parts (two sheets).
+ No designer file: the screen is built in code.
+ </summary>
 </member><member name="T:Phoenix_GroupERP.Warmup">
 	<summary>
  Background warm-up started once the main window is open.
@@ -1268,6 +1299,30 @@ Represents the connection and commands used to retrieve and save data.
 </summary>
 </member><member name="M:Phoenix_GroupERP.frmCustomerTrailWithSupplyDate.ReportSql">
 	<summary>The whole report in one query: account_code, account_head_name, dr, cr, SuppDate, ProductName.</summary>
+</member><member name="M:Phoenix_GroupERP.PartyBalance.Attach(System.Windows.Forms.Control,System.Drawing.Point,System.Windows.Forms.ComboBox,System.Windows.Forms.TextBox,System.Windows.Forms.TextBox,System.Windows.Forms.DataGridView,System.Int32,System.Int32,System.Int32,System.Func{System.Int32},System.Func{System.String[]})">
+	<param name="host">The form (or panel) the label goes on.</param>
+	<param name="location">Where the label goes.</param>
+	<param name="codeCombo">The account-code combo (cmbcode).</param>
+	<param name="drText">Dr amount box, or Nothing.</param>
+	<param name="crText">Cr amount box, or Nothing.</param>
+	<param name="linesGrid">Grid of lines already added, or Nothing.</param>
+	<param name="editingRowIndex">Row being edited in the grid (-1 when adding a new line), or Nothing.</param>
+	<param name="voucherBeingModified">{vou_type, vou_no} while modifying (its saved lines are left out, they are in the grid), else Nothing.</param>
+</member><member name="M:Phoenix_GroupERP.PartyBalance.Reload">
+	<summary>Reads the balance again (call after the voucher is saved).</summary>
+</member><member name="M:Phoenix_GroupERP.PartyBalance.Fmt(System.Double)">
+	<summary>1,23,456.00 Dr / Cr</summary>
+</member><member name="M:Phoenix_GroupERP.PartyBalance.ReadBalance(System.String,System.String[],System.Double@)">
+	<summary>Dr is +, Cr is -. Returns False if it could not be read.</summary>
+</member><member name="T:Phoenix_GroupERP.PartyBalance">
+	<summary>
+ Shows the balance of the selected account on an entry form, e.g.
+     Balance : 1,23,456.00 Cr     After this voucher : 98,456.00 Cr
+ Balance = opening (ACC_HEAD) + all saved entries (VENTRY, BANKREC left out).
+ "After this voucher" also counts the lines already added to the grid and the amount being typed.
+ One line in the form's Load is enough:
+     PartyBalance.Attach(Me, New Point(130, 90), cmbcode, txtDramt, txtCrmat, dgPayment, 1, 2, 3, ...)
+ </summary>
 </member><member name="P:Phoenix_GroupERP.frmLedgerNew.GroupBox1">
 	<summary>Same name as the old form's type box, so "t.GroupBox1.Visible = False" keeps working.</summary>
 </member><member name="M:Phoenix_GroupERP.frmLedgerNew.OpenAccount(System.String,System.String,System.DateTime,System.DateTime)">
